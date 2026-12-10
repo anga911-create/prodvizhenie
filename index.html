@@ -90,6 +90,17 @@ input:focus,select:focus{border-color:var(--deep);outline:none}
 .sheet>div{background:var(--bg);width:100%;max-width:460px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;font-size:15px;background:var(--card);border-radius:16px;padding:14px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .acts{display:grid;gap:8px}
+.btn.danger{background:var(--coralBg);color:var(--coralInk)}
+.acts .two-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -2px}
+.qr button{flex:none;max-width:260px;text-align:left;border:1.5px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}
+.qr b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr span{color:var(--mute);white-space:nowrap}
+.cl-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--card);border:0;border-radius:16px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.crow b{display:block;font-size:16px}.crow small{color:var(--mute);font-size:13px}.crow .debt{flex:none;font-weight:700;font-variant-numeric:tabular-nums}.crow .debt.z{color:var(--mute);font-weight:500}
+.cstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.cstats div{background:var(--card);border-radius:14px;padding:12px}.cstats .k{font-size:12px;color:var(--mute)}.cstats .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:700;text-decoration:none}
+.contact .tel{background:var(--deep);color:#fff}.contact .wa{background:#25d366;color:#fff}.cinfo{font-size:14px;color:var(--mute);margin:-4px 0 12px;line-height:1.5}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:10}
 @media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
@@ -131,7 +142,9 @@ function call(action, extra){
 const api = {
   load: () => call('load'),
   add: t => call('add', {trip:t}),
-  status: (row,status,paid,client) => call('status', {row,status,paid,client})
+  status: (row,status,paid,client) => call('status', {row,status,paid,client}),
+  update: t => call('update', {trip:t}),
+  del: (row,client) => call('delete', {row,client})
 };
 function login(msg){
   document.querySelector('nav.tabs').style.display='none';
@@ -149,7 +162,7 @@ function start(){
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 4)</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 5)</div>'; });
 }
 
 
@@ -202,6 +215,7 @@ function trips(){
   const F = {all:['Все',()=>true], wait:['Ждём оплату',isOpen], late:['Просрочка',isLate], done:['Закрыто',t=>!isOpen(t)]};
   const list = S.trips.map((t,i)=>[t,i]).filter(([t])=>F[filter][1](t)).sort((a,b)=>b[0].date.localeCompare(a[0].date));
   return '<header class="top"><h1>Рейсы</h1><div class="sub">'+S.trips.length+' в таблице</div></header><div class="pad">'+
+    '<p style="margin:0 0 8px"><button class="btn alt" data-go="clients">Клиенты ('+allClients().length+')</button></p>'+
     '<div class="chips">'+Object.entries(F).map(([k,[n]])=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(k===filter)+'">'+n+'</button>').join('')+'</div>'+
     '<div class="list">'+(list.length?list.map(([t,i])=>card(t,i)).join(''):'<div class="empty">Здесь пока нет рейсов</div>')+'</div></div>';
 }
@@ -211,7 +225,11 @@ function blank(){ return {date:todayStr(),client:'',route:'',cur:'KZT',sum:'',dr
 function dl(id,arr){ return '<datalist id="'+id+'">'+arr.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>'; }
 function newTrip(){
   draft = draft || blank();
-  return '<header class="top"><h1>Новый рейс</h1><div class="sub">Попадёт строкой в лист «Перевозки»</div></header><div class="pad"><form id="f">'+
+  const ed = !!draft.row;
+  const recent = []; const seen = {};
+  S.trips.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.row-a.row).forEach(t=>{ const k=t.client+'|'+t.route; if(!seen[k] && recent.length<6){ seen[k]=1; recent.push(t); } });
+  const qr = (!ed && recent.length) ? '<h2 style="margin:4px 0 8px;font-size:15px">Повторить рейс</h2><div class="qr">'+recent.map(t=>'<button type="button" data-rep="'+t.row+'"><b>'+esc(t.client)+'</b><span>'+esc(t.route)+' · '+money(t.sum,t.cur)+'</span></button>').join('')+'</div>' : '';
+  return '<header class="top"><h1>'+(ed?'Правка рейса':'Новый рейс')+'</h1><div class="sub">'+(ed?'Строка '+draft.row+' в листе «Перевозки»':'Попадёт строкой в лист «Перевозки»')+'</div></header><div class="pad">'+qr+'<form id="f">'+
     '<label>Клиент<input id="client" list="dl-c" required autocomplete="off" value="'+esc(draft.client)+'"></label>'+
     '<label>Направление<input id="route" list="dl-r" required autocomplete="off" value="'+esc(draft.route)+'"></label>'+
     '<div class="two"><label>Дата<input id="date" type="date" required value="'+esc(draft.date)+'"></label>'+
@@ -225,7 +243,7 @@ function newTrip(){
     '<label>Срок оплаты клиентом<input id="due" type="date" value="'+esc(draft.due)+'"></label>'+
     '<label>Комментарий<input id="comment" value="'+esc(draft.comment)+'"></label>'+
     '<div class="calc" id="calc"></div>'+
-    '<button class="btn" type="submit">Сохранить рейс</button></form>'+
+    '<button class="btn" type="submit">'+(ed?'Сохранить изменения':'Сохранить рейс')+'</button>'+(ed?'<button class="btn alt" type="button" data-cancel style="margin-top:8px">Отмена</button>':'')+'</form>'+
     dl('dl-c',S.clients)+dl('dl-r',S.routes)+dl('dl-v',S.carriers)+'</div>';
 }
 const num = v => +String(v).replace(/\s/g,'').replace(',','.') || 0;
@@ -249,20 +267,55 @@ function detail(i){
   if(!t.paid) btns.push('<button class="btn" data-st="Клиент оплатил" data-i="'+i+'">Клиент оплатил</button>');
   if(t.status!=='Водителю оплачено'&&t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Водителю оплачено" data-i="'+i+'">Водителю оплачено</button>');
   if(t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Закрыто" data-i="'+i+'">Закрыть рейс</button>');
+  btns.push('<div class="two-b"><button class="btn alt" data-edit="'+i+'">Изменить</button><button class="btn alt" data-repeat="'+i+'">Повторить</button></div>');
+  btns.push('<button class="btn danger" data-del="'+i+'">Удалить рейс</button>');
   btns.push('<button class="btn alt" data-close>Готово</button>');
-  document.getElementById('sheet').innerHTML = '<div class="sheet" data-close><div role="dialog" aria-label="Рейс"><div class="row"><h2 style="margin:0">'+esc(t.client)+'</h2>'+pill(t)+'</div>'+
+  document.getElementById('sheet').innerHTML = '<div class="sheet" data-close><div role="dialog" aria-label="Рейс"><div class="row"><h2 style="margin:0"><button class="cl-link" data-client="'+esc(t.client)+'">'+esc(t.client)+'</button></h2>'+pill(t)+'</div>'+
     '<dl>'+rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl><div class="acts">'+btns.join('')+'</div></div></div>';
 }
 
+function allClients(){ return Array.from(new Set(S.clients.concat(S.trips.map(t=>t.client)).filter(Boolean))); }
+function cstat(name){
+  const list = S.trips.filter(t=>t.client===name), now=parse(todayStr());
+  let turn=0, prof=0, debt=0, month=0, last='';
+  list.forEach(t=>{ const c=calc(t); turn+=t.sum*c.fx; prof+=c.profit*c.fx; if(isOpen(t)) debt+=t.sum*c.fx; const d=parse(t.date); if(d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()) month++; if(t.date>last) last=t.date; });
+  return {list, turn, prof, debt, month, last, late: list.some(isLate)};
+}
+function clients(){
+  const rows = allClients().map(n=>[n,cstat(n)]).sort((a,b)=>b[1].debt-a[1].debt || b[1].list.length-a[1].list.length);
+  return '<header class="top"><h1>Клиенты</h1><div class="sub">Сначала те, кто должен больше</div></header><div class="pad"><div class="list">'+
+    rows.map(([n,c])=>'<button class="crow" data-client="'+esc(n)+'"><span><b>'+esc(n)+'</b><small>Рейсов: '+c.list.length+(c.last?' · последний '+ru(c.last):'')+'</small></span><span class="debt'+(c.debt?'':' z')+'"'+(c.late?' style="color:var(--coralInk)"':'')+'>'+(c.debt?fmt.format(c.debt)+' ₸':'долга нет')+'</span></button>').join('')+
+    '</div><p><button class="btn alt" data-go="trips">Назад к рейсам</button></p></div>';
+}
+let curClient = '';
+function waNum(p){ let d=String(p||'').replace(/\D/g,''); if(d.length===11&&d[0]==='8') d='7'+d.slice(1); if(d.length===10) d='7'+d; return d; }
+function client(){
+  const n=curClient, c=cstat(n), info=(S.clientInfo||{})[n]||{};
+  const ph = String(info.phone||'').split(/[,;]/)[0].trim(), w = waNum(ph);
+  const contact = ph ? '<div class="contact"><a class="tel" href="tel:'+esc(ph.replace(/[^\d+]/g,''))+'">Позвонить</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'
+    : '<div class="cinfo">Телефона нет. Добавьте его во вкладке «Клиенты» в таблице, и здесь появятся кнопки «Позвонить» и «WhatsApp».</div>';
+  const extra = [info.contact&&('Контакт: '+info.contact), info.city&&('Город: '+info.city), info.status&&('Статус: '+info.status), info.comment].filter(Boolean);
+  const list = c.list.map(t=>[t,S.trips.indexOf(t)]).sort((a,b)=>b[0].date.localeCompare(a[0].date));
+  return '<header class="top"><h1>'+esc(n)+'</h1><div class="sub">'+(c.last?'Последний рейс '+ru(c.last):'Рейсов пока нет')+'</div></header><div class="pad">'+
+    (extra.length?'<div class="cinfo">'+extra.map(esc).join('<br>')+'</div>':'')+contact+
+    '<div class="cstats"><div><div class="k">Должен нам</div><div class="v"'+(c.late?' style="color:var(--coralInk)"':'')+'>'+fmt.format(c.debt)+' ₸</div></div><div><div class="k">Рейсов всего / в этом месяце</div><div class="v">'+c.list.length+' / '+c.month+'</div></div>'+
+    '<div><div class="k">Оборот</div><div class="v">'+fmt.format(c.turn)+' ₸</div></div><div><div class="k">Наша прибыль</div><div class="v">'+fmt.format(c.prof)+' ₸</div></div></div>'+
+    (list.length?'<p style="margin:0 0 14px"><button class="btn" data-repeat="'+list[0][1]+'">Новый рейс для клиента</button></p>':'')+
+    '<div class="list">'+(list.length?list.map(([t,i])=>card(t,i)).join(''):'<div class="empty">Рейсов пока нет</div>')+'</div>'+
+    '<p><button class="btn alt" data-go="clients">Все клиенты</button></p></div>';
+}
+function startEdit(t){ draft = {...t, origClient:t.client, sum:String(t.sum), driver:String(t.driver), other:t.other?String(t.other):''}; document.getElementById('sheet').innerHTML=''; go('new'); }
+function startRepeat(t){ draft = {...blank(), client:t.client, route:t.route, cur:t.cur, sum:String(t.sum), driver:String(t.driver), other:t.other?String(t.other):'', form:t.form||'От прибыли', katya:!!t.katya, carrier:t.carrier, comment:t.comment}; document.getElementById('sheet').innerHTML=''; go('new'); toast('Проверьте дату и суммы'); }
 function toast(msg){ const d=document.createElement('div'); d.className='toast'; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
 
 function render(){
   const v = document.getElementById('view');
-  v.innerHTML = view==='home' ? home() : view==='trips' ? trips() : newTrip();
-  ['home','trips','new'].forEach(k=>{ const b=document.getElementById('t-'+k); if(k===view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  v.innerHTML = view==='home' ? home() : view==='trips' ? trips() : view==='clients' ? clients() : view==='client' ? client() : newTrip();
+  const tab = view==='clients'||view==='client' ? 'trips' : view;
+  ['home','trips','new'].forEach(k=>{ const b=document.getElementById('t-'+k); if(k===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   if(view==='new') showCalc();
 }
-function go(v){ view=v; if(v!=='new') refresh(); try{ if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); }catch(_){} render(); window.scrollTo(0,0); }
+function go(v){ if(draft && draft.row && (v!=='new' || view==='new')) draft=null; view=v; if(v!=='new') refresh(); try{ if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); }catch(_){} render(); window.scrollTo(0,0); }
 
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if(g){ if(g.dataset.f) filter=g.dataset.f; go(g.dataset.go); return; }
@@ -272,6 +325,17 @@ document.addEventListener('click', e => {
   if(e.target.closest('[data-close]') && (e.target.hasAttribute('data-close'))){ document.getElementById('sheet').innerHTML=''; return; }
   const f = e.target.closest('.chip'); if(f){ filter=f.dataset.f; render(); return; }
   const fm = e.target.closest('[data-form]'); if(fm){ readForm(); draft.form=fm.dataset.form; document.querySelectorAll('[data-form]').forEach(b=>b.setAttribute('aria-pressed', b===fm)); showCalc(); return; }
+  const cl = e.target.closest('[data-client]'); if(cl){ curClient=cl.dataset.client; document.getElementById('sheet').innerHTML=''; go('client'); return; }
+  const ed = e.target.closest('[data-edit]'); if(ed){ startEdit(S.trips[+ed.dataset.edit]); return; }
+  const rp = e.target.closest('[data-repeat]'); if(rp){ startRepeat(S.trips[+rp.dataset.repeat]); return; }
+  const qr = e.target.closest('[data-rep]'); if(qr){ const t=S.trips.find(x=>x.row===+qr.dataset.rep); if(t) startRepeat(t); return; }
+  if(e.target.closest('[data-cancel]')){ draft=null; go('trips'); return; }
+  const dl = e.target.closest('[data-del]');
+  if(dl){ const i=+dl.dataset.del, t=S.trips[i];
+    if(!dl.dataset.sure){ dl.dataset.sure='1'; dl.textContent='Точно удалить? Нажмите ещё раз'; return; }
+    dl.disabled=true; dl.textContent='Удаляю…';
+    api.del(t.row,t.client).then(()=>{ S.trips.splice(i,1); document.getElementById('sheet').innerHTML=''; render(); toast('Рейс удалён'); refresh(); })
+      .catch(err=>{ dl.disabled=false; dl.textContent='Удалить рейс'; delete dl.dataset.sure; toast('Не удалилось: '+(err&&err.message||err)); }); return; }
   const c = e.target.closest('.card'); if(c){ detail(+c.dataset.i); }
 });
 document.addEventListener('input', e => { if(e.target.closest('#f')){ readForm(); showCalc(); } });
@@ -281,6 +345,11 @@ document.addEventListener('submit', e => {
   const t = {...draft, sum:num(draft.sum), driver:num(draft.driver), other:num(draft.other)};
   if(!t.client||!t.route||!t.sum){ toast('Заполните клиента, направление и сумму'); return; }
   const btn = e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Сохраняю…';
+  if(t.row){
+    api.update(t).then(()=>{ const i=S.trips.findIndex(x=>x.row===t.row); if(i>=0) S.trips[i]={...S.trips[i],...t}; draft=null; go('trips'); toast('Изменения сохранены'); refresh(); })
+      .catch(err => { btn.disabled=false; btn.textContent='Сохранить изменения'; toast('Не сохранилось: '+(err&&err.message||err)); });
+    return;
+  }
   api.add(t).then(row => { t.row = row || (Math.max(5,...S.trips.map(x=>x.row))+1); S.trips.push(t); draft=null; filter='all'; go('trips'); toast(LIVE?'Рейс добавлен в таблицу':'Рейс добавлен (в макете не сохраняется)'); refresh(); })
     .catch(err => { btn.disabled=false; btn.textContent='Сохранить рейс'; toast('Не сохранилось: '+(err&&err.message||err)); });
 });
