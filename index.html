@@ -100,6 +100,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;f
 .crow b{display:block;font-size:16px}.crow small{color:var(--mute);font-size:13px}.crow .debt{flex:none;font-weight:700;font-variant-numeric:tabular-nums}.crow .debt.z{color:var(--mute);font-weight:500}
 .cstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.cstats div{background:var(--card);border-radius:14px;padding:12px}.cstats .k{font-size:12px;color:var(--mute)}.cstats .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:700;text-decoration:none}
+.crow-w{display:flex;gap:8px;align-items:stretch}.crow-w .crow{flex:1;min-width:0}.qa{display:flex;gap:6px}.qa a{display:flex;align-items:center;justify-content:center;width:48px;border-radius:16px;color:#fff}.qa .tel{background:var(--deep)}.qa .wa{background:#25d366}
 .contact .tel{background:var(--deep);color:#fff}.contact .wa{background:#25d366;color:#fff}.cinfo{font-size:14px;color:var(--mute);margin:-4px 0 12px;line-height:1.5}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:10}
 @media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
@@ -274,6 +275,7 @@ function detail(i){
     '<dl>'+rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl><div class="acts">'+btns.join('')+'</div></div></div>';
 }
 
+const ICON_PH='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>', ICON_WA='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.8-.5 1-.5.4-1.2.6-1.9.4-2.6-.7-4.6-2.7-5.4-5.2-.2-.6 0-1.3.4-1.8z" fill="currentColor" stroke="none"/></svg>';
 function allClients(){ return Array.from(new Set(S.clients.concat(S.trips.map(t=>t.client)).filter(Boolean))); }
 function cstat(name){
   const list = S.trips.filter(t=>t.client===name), now=parse(todayStr());
@@ -284,7 +286,9 @@ function cstat(name){
 function clients(){
   const rows = allClients().map(n=>[n,cstat(n)]).sort((a,b)=>b[1].debt-a[1].debt || b[1].list.length-a[1].list.length);
   return '<header class="top"><h1>Клиенты</h1><div class="sub">Сначала те, кто должен больше</div></header><div class="pad"><div class="list">'+
-    rows.map(([n,c])=>'<button class="crow" data-client="'+esc(n)+'"><span><b>'+esc(n)+'</b><small>Рейсов: '+c.list.length+(c.last?' · последний '+ru(c.last):'')+'</small></span><span class="debt'+(c.debt?'':' z')+'"'+(c.late?' style="color:var(--coralInk)"':'')+'>'+(c.debt?fmt.format(c.debt)+' ₸':'долга нет')+'</span></button>').join('')+
+    rows.map(([n,c])=>{ const ph=String(((S.clientInfo||{})[n]||{}).phone||'').split(/[,;]/)[0].trim(), w=waNum(ph);
+      const ic = ph ? '<span class="qa"><a class="tel" href="tel:'+esc(w.length===11&&w[0]==='7'?'+'+w:ph.replace(/[^\d+]/g,''))+'" aria-label="Позвонить">'+ICON_PH+'</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+ICON_WA+'</a>':'')+'</span>' : '';
+      return '<div class="crow-w"><button class="crow" data-client="'+esc(n)+'"><span><b>'+esc(n)+'</b><small>Рейсов: '+c.list.length+(c.last?' · последний '+ru(c.last):'')+'</small></span><span class="debt'+(c.debt?'':' z')+'"'+(c.late?' style="color:var(--coralInk)"':'')+'>'+(c.debt?fmt.format(c.debt)+' ₸':'долга нет')+'</span></button>'+ic+'</div>'; }).join('')+
     '</div><p><button class="btn alt" data-go="trips">Назад к рейсам</button></p></div>';
 }
 let curClient = '';
@@ -292,7 +296,7 @@ function waNum(p){ let d=String(p||'').replace(/\D/g,''); if(d.length===11&&d[0]
 function client(){
   const n=curClient, c=cstat(n), info=(S.clientInfo||{})[n]||{};
   const ph = String(info.phone||'').split(/[,;]/)[0].trim(), w = waNum(ph);
-  const contact = ph ? '<div class="contact"><a class="tel" href="tel:'+esc(w.length===11&&w[0]==='7'?'+'+w:ph.replace(/[^\d+]/g,''))+'">Позвонить</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'
+  const contact = ph ? '<div class="contact"><a class="tel" href="tel:'+esc(w.length===11&&w[0]==='7'?'+'+w:ph.replace(/[^\d+]/g,''))+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.8-.5 1-.5.4-1.2.6-1.9.4-2.6-.7-4.6-2.7-5.4-5.2-.2-.6 0-1.3.4-1.8z" fill="currentColor" stroke="none"/></svg>WhatsApp</a>':'')+'</div>'
     : '<div class="cinfo">Телефона нет. Добавьте его во вкладке «Клиенты» в таблице, и здесь появятся кнопки «Позвонить» и «WhatsApp».</div>';
   const extra = [info.contact&&('Контакт: '+info.contact), info.city&&('Город: '+info.city), info.status&&('Статус: '+info.status), info.comment].filter(Boolean);
   const list = c.list.map(t=>[t,S.trips.indexOf(t)]).sort((a,b)=>b[0].date.localeCompare(a[0].date));
