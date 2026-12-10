@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ПроДвижение ТЕСТ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ПД ТЕСТ">
+<meta name="application-name" content="ПроДвижение">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой, яркий, крупные цифры
+   IDEA: рейс как товарно-транспортная накладная: билет с отрывной линией, маршрут A → B
+   PICTURE: шкала месяца с отметками сделок; маршрут на карточке нарисован линией с точками
+   COLOUR and TYPE: белый, чёрный, кобальт #2446ff как акцент, коралл для просрочки; Manrope
+   LAYOUT: одна колонка телефона, крупный итог сверху, плавающая кнопка «+» внизу */
+:root{color-scheme:light;--bg:#ffffff;--card:#f3f4f7;--ink:#0b0c10;--mute:#6b7080;--line:#e3e5ec;--deep:#2446ff;--onDeep:#fff;--lime:#e9edff;--limeInk:#1b2fa8;--coral:#ff5a3c;--coralBg:#ffe7e2;--coralInk:#b52a12;--okBg:#e3f6ea;--okInk:#17693a;--waitBg:#fff1d6;--waitInk:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1014;--card:#181b22;--ink:#f2f3f7;--mute:#9aa0b0;--line:#2a2e38;--deep:#5b76ff;--lime:#1c2547;--limeInk:#c4cfff;--coralBg:#3a1a14;--coralInk:#ffb3a6;--okBg:#14301f;--okInk:#a8e6bf;--waitBg:#33290f;--waitInk:#f2d27c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1014;--card:#181b22;--ink:#f2f3f7;--mute:#9aa0b0;--line:#2a2e38;--deep:#5b76ff;--lime:#1c2547;--limeInk:#c4cfff;--coralBg:#3a1a14;--coralInk:#ffb3a6;--okBg:#14301f;--okInk:#a8e6bf;--waitBg:#33290f;--waitInk:#f2d27c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.02em}
+.app{max-width:460px;margin:0 auto;min-height:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.top{padding:calc(20px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 8px max(18px,env(safe-area-inset-left,0px))}
+.top h1{margin:0;font-size:15px;font-weight:700;color:var(--mute);letter-spacing:0}
+.top .sub{color:var(--mute);font-size:13px}
+.demo{margin:12px 16px 0;background:var(--lime);color:var(--limeInk);font-size:13px;padding:10px 12px;border-radius:12px}
+.pad{padding:8px max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hero>div{background:var(--card);border-radius:16px;padding:12px 14px}
+.hero .k{font-size:13px;color:var(--mute)}.hero .v{font-weight:800;font-size:clamp(20px,6vw,26px);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero .main{grid-column:1/-1;background:var(--deep)!important;color:#fff;padding:18px 16px!important}.hero .main .k{color:rgba(255,255,255,.8)}.hero .main .v{font-size:clamp(36px,12vw,50px)}
+.strip{margin-top:16px;background:var(--card);border-radius:16px;padding:14px}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.d{aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:10px;color:var(--mute);border:1px solid var(--line)}
+.d{position:relative}.d.on{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}.d.many{background:radial-gradient(circle at 35% 30%,#8fa3ff,var(--deep) 70%);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--deep),0 3px 10px color-mix(in srgb,var(--deep) 55%,transparent)}.d em{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:var(--coral);color:#fff;font:700 10px/16px Manrope,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}.d.today{border:2px solid var(--ink)}.d.fut{opacity:.45}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+h2{font-size:20px;margin:24px 0 10px}
+.card{background:var(--card);border:0;border-radius:16px;padding:0;display:grid;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit;overflow:hidden}
+.card>.row,.card>.prof{padding:0 14px}
+.card>.row:first-child{padding-top:12px}
+.card .rt{display:block}
+.card .way{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px 14px 4px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.way i{height:2px;background:repeating-linear-gradient(90deg,var(--deep) 0 6px,transparent 6px 10px);position:relative}
+.way i::before,.way i::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--deep)}.way i::before{left:-2px}.way i::after{right:-2px;background:var(--bg);border:2px solid var(--deep);box-sizing:border-box}
+.card .tear{border-top:2px dashed var(--line);margin:10px 0 0;position:relative}
+.card .prof{padding:10px 14px 12px}
+.card:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.list{display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cl{font-weight:700}.rt{color:var(--mute);font-size:13px}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800;flex:none}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
+.p-wait{background:var(--waitBg);color:var(--waitInk)}.p-ok{background:var(--okBg);color:var(--okInk)}.p-late{background:var(--coralBg);color:var(--coralInk)}
+.card.late{box-shadow:inset 4px 0 0 var(--coral)}
+.prof{font-size:14px;color:var(--mute)}.prof b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
+.chip{flex:none;border:0;background:var(--card);color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+input:not([type=checkbox]),select,textarea{-webkit-appearance:none;appearance:none;display:block;max-width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+input:focus,select:focus{border-color:var(--deep);outline:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two>label{overflow:hidden}input[type=date]{text-align:left;line-height:24px}input[type=date]::-webkit-date-and-time-value{text-align:left}select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border-radius:12px;padding:4px}
+.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mute);border-radius:9px;min-height:42px;padding:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;font-weight:500}.chk input{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:8px;border:2px solid var(--mute);background:var(--card);display:grid;place-items:center;cursor:pointer}.chk input:checked{background:var(--deep);border-color:var(--deep)}.chk input:checked::after{content:'';width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.calc{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.calc .row span:last-child{font-weight:700}.calc .tot{font-size:22px;font-weight:800;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:6px;margin-top:4px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;padding:12px 16px;background:var(--deep);color:#fff;cursor:pointer;width:100%}
+.btn.alt{background:var(--card);color:var(--ink)}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
+.tabs div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:436px;background:var(--ink);border-radius:22px;padding:6px;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tabs button{font:inherit;font-size:12px;font-weight:600;background:none;border:0;color:color-mix(in srgb,var(--bg) 60%,transparent);min-height:52px;cursor:pointer;display:grid;place-items:center;gap:0;border-radius:16px}
+.tabs button[aria-current=page]{color:var(--bg)}
+.tabs svg{width:22px;height:22px}
+.tabs .plus{padding:0 6px}.tabs .plus span{width:52px;height:52px;border-radius:16px;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:30px;line-height:1}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet>div{background:var(--bg);width:100%;max-width:460px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;font-size:15px;background:var(--card);border-radius:16px;padding:14px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.acts{display:grid;gap:8px}
+.btn.danger{background:var(--coralBg);color:var(--coralInk)}
+.acts .two-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -2px}
+.qr button{flex:none;max-width:260px;text-align:left;border:1.5px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}
+.qr b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr span{color:var(--mute);white-space:nowrap}
+.cl-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--card);border:0;border-radius:16px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.crow b{display:block;font-size:16px}.crow small{color:var(--mute);font-size:13px}.crow .debt{flex:none;font-weight:700;font-variant-numeric:tabular-nums}.crow .debt.z{color:var(--mute);font-weight:500}
+.cstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.cstats div{background:var(--card);border-radius:14px;padding:12px}.cstats .k{font-size:12px;color:var(--mute)}.cstats .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:700;text-decoration:none}
+.contact .tel{background:var(--deep);color:#fff}.contact .wa{background:#25d366;color:#fff}.cinfo{font-size:14px;color:var(--mute);margin:-4px 0 12px;line-height:1.5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:10}
+@media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
+</style>
+</head>
+<body><div style="position:fixed;top:0;left:0;right:0;z-index:20;background:#ff5a3c;color:#fff;text-align:center;font:700 12px/22px sans-serif;padding-top:env(safe-area-inset-top,0px)">ТЕСТ · данные из тестовой таблицы</div><div style="height:22px"></div>
+<div class="app">
+  <main id="view"><div class="pad empty">Загружаю рейсы…</div></main>
+</div>
+<nav class="tabs" aria-label="Разделы"><div>
+  <button id="t-home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Итоги</button>
+  <button id="t-new" class="plus" data-go="new" aria-label="Новый рейс"><span>+</span></button>
+  <button id="t-trips" data-go="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h12v9H3zM15 10h4l2 3v3h-6z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Рейсы</button>
+</div></nav>
+<div id="sheet"></div>
+<script>
+{
+const LIVE = true;
+/* Адрес скрипта Google (развертывание «Веб-приложение», запуск от моего имени, доступ: все) */
+const API = 'https://script.google.com/macros/s/AKfycbxqdTaULtRMtXTN9zBO4s36xVQMOu6c93SBn4WDlxLen5pnwo0Jjaytsh93olhRmz7t/exec';
+const STATUSES = ['Ждём оплату','Клиент оплатил','Водителю оплачено','Закрыто'];
+const FORMS = ['От прибыли','От полной суммы','Без налога'];
+const fmt = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(n).padStart(2,'0');
+const todayStr = () => { const d = new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); };
+const parse = s => { if(!s) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const ru = s => { const d = parse(s); return d ? pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear() : ''; };
+const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+
+let S = null, view = 'home', filter = 'all';
+
+const KEY = 'pd_code_test';
+function call(action, extra){
+  const code = localStorage.getItem(KEY) || '';
+  return fetch(API+'?q='+encodeURIComponent(JSON.stringify(Object.assign({action, code}, extra||{}))), {cache:'no-store'})
+    .then(r => { if(!r.ok) throw new Error('Сервер ответил '+r.status); return r.json(); })
+    .then(j => { if(!j.ok){ const e = new Error(j.error||'Ошибка'); if(/Неверный код/.test(j.error)){ localStorage.removeItem(KEY); e.code=true; } throw e; } return j.data; });
+}
+const api = {
+  load: () => call('load'),
+  add: t => call('add', {trip:t}),
+  status: (row,status,paid,client) => call('status', {row,status,paid,client}),
+  update: t => call('update', {trip:t}),
+  del: (row,client) => call('delete', {row,client})
+};
+function login(msg){
+  document.querySelector('nav.tabs').style.display='none';
+  document.getElementById('view').innerHTML='<header class="top"><h1>ПроДвижение</h1><div class="sub">Учёт перевозок</div></header><div class="pad"><form id="login">'+
+    '<label>Код доступа<input id="code" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" required></label>'+
+    (msg?'<div class="empty" style="color:var(--coralInk)">'+esc(msg)+'</div>':'')+
+    '<button class="btn" type="submit" style="margin-top:14px">Войти</button></form></div>';
+}
+document.addEventListener('submit', e => {
+  if(e.target.id!=='login') return; e.preventDefault(); e.stopImmediatePropagation();
+  localStorage.setItem(KEY, document.getElementById('code').value.trim()); start();
+}, true);
+function start(){
+  if(!localStorage.getItem(KEY)) return login();
+  document.querySelector('nav.tabs').style.display='';
+  document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
+  api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new'].includes(h)?h:'home'; render(); })
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 5)</div>'; });
+}
+
+
+function calc(t){
+  const sum=+t.sum||0, drv=+t.driver||0, oth=+t.other||0, r=S.settings.tax;
+  const tax = t.form==='Без налога' ? 0 : t.form==='От полной суммы' ? sum*r : Math.max(0,sum-drv-oth)*r;
+  const net = sum-drv-oth-tax;
+  const fx = S.settings.rates[t.cur] || 1;
+  return {tax, net, profit: t.katya ? net/2 : net, katya: t.katya ? net/2 : 0, fx};
+}
+const isLate = t => t.due && !t.paid && t.status!=='Закрыто' && parse(t.due) < parse(todayStr());
+const isOpen = t => t.status!=='Закрыто' && !t.paid;
+const money = (v,cur) => fmt.format(v)+' '+(cur==='KZT'?'₸':cur==='USD'?'$':cur==='EUR'?'€':cur==='RUB'?'₽':cur);
+
+function pill(t){
+  if(isLate(t)) return '<span class="pill p-late">Просрочка</span>';
+  return t.status==='Закрыто'||t.status==='Водителю оплачено' ? '<span class="pill p-ok">'+esc(t.status)+'</span>' : '<span class="pill p-wait">'+esc(t.status||'Ждём оплату')+'</span>';
+}
+function card(t,i){
+  const c = calc(t), parts = String(t.route||'').split(/\s*[–—-]\s*/);
+  const way = parts.length>1 ? '<div class="way"><span>'+esc(parts[0])+'</span><i></i><span>'+esc(parts.slice(1).join(' – '))+'</span></div>' : '<div class="way"><span>'+esc(t.route)+'</span></div>';
+  return '<button class="card'+(isLate(t)?' late':'')+'" data-i="'+i+'">'+
+    '<div class="row"><span class="cl">'+esc(t.client)+'</span>'+pill(t)+'</div>'+way+
+    '<div class="row"><span class="rt">'+ru(t.date)+(t.carrier?' · '+esc(t.carrier):'')+'</span><span class="amt">'+money(t.sum,t.cur)+'</span></div>'+
+    '<div class="tear"></div><div class="prof">Прибыль <b>'+money(c.profit,t.cur)+'</b>'+(t.katya?' · Кате '+money(c.katya,t.cur):'')+'</div></button>';
+}
+function home(){
+  const now = parse(todayStr()), y = now.getFullYear(), m = now.getMonth();
+  const mine = S.trips.filter(t => { const d = parse(t.date); return d && d.getFullYear()===y && d.getMonth()===m; });
+  let turn=0, prof=0, kat=0, owed=0;
+  mine.forEach(t => { const c = calc(t); turn+=t.sum*c.fx; prof+=c.profit*c.fx; kat+=c.katya*c.fx; });
+  S.trips.forEach(t => { if(isOpen(t)) owed += t.sum*calc(t).fx; });
+  const dim = new Date(y,m+1,0).getDate(), byDay = {};
+  mine.forEach(t => { const d = parse(t.date).getDate(); byDay[d]=(byDay[d]||0)+1; });
+  const done = mine.length, need = now.getDate(), diff = done-need;
+  const pace = diff>=0 ? (diff>0?'опережаем на '+diff:'идём точно по плану') : 'отстаём на '+(-diff);
+  let cells=''; for(let d=1; d<=dim; d++){ const cls=['d']; if(byDay[d]) cls.push('on'); else if(d>now.getDate()) cls.push('fut'); if(d===now.getDate()) cls.push('today'); if(byDay[d]>1) cls.push('many'); cells+='<div class="'+cls.join(' ')+'" title="'+d+(byDay[d]?' · рейсов: '+byDay[d]:'')+'">'+d+(byDay[d]>1?'<em>'+byDay[d]+'</em>':'')+'</div>'; }
+  const waiting = S.trips.map((t,i)=>[t,i]).filter(([t])=>isOpen(t)).sort((a,b)=>isLate(b[0])-isLate(a[0])).slice(0,3);
+  return '<header class="top"><h1>'+MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)+' '+y+'</h1><div class="sub">Все суммы в тенге по курсу из таблицы</div>'+
+    '<div class="hero"><div class="main"><div class="k">Прибыль за месяц</div><div class="v">'+fmt.format(prof)+' ₸</div></div>'+
+    '<div><div class="k">Рейсов / план</div><div class="v">'+mine.length+' / '+dim+'</div></div><div><div class="k">Оборот</div><div class="v">'+fmt.format(turn)+'</div></div>'+
+    '<div><div class="k">Доля Кати</div><div class="v">'+fmt.format(kat)+'</div></div><div><div class="k">Нам должны</div><div class="v">'+fmt.format(owed)+'</div></div></div>'+
+    '<div class="strip"><div class="days">'+cells+'</div><div class="legend">План: не меньше '+dim+' рейсов за месяц. Сделано '+done+', к сегодня нужно '+need+', '+pace+'. Осталось '+Math.max(dim-done,0)+'.</div></div></header>'+
+    (LIVE?'':'<div class="demo">Это макет на ваших рейсах из таблицы (на 09.12). Изменения здесь не сохраняются.</div>')+
+    '<div class="pad"><h2>Ждут оплаты</h2><div class="list">'+(waiting.length?waiting.map(([t,i])=>card(t,i)).join(''):'<div class="empty">Все рейсы оплачены</div>')+'</div>'+
+    (S.trips.filter(isOpen).length>3?'<p><button class="btn alt" data-go="trips" data-f="wait">Все неоплаченные</button></p>':'')+'</div>';
+}
+
+function trips(){
+  const F = {all:['Все',()=>true], wait:['Ждём оплату',isOpen], late:['Просрочка',isLate], done:['Закрыто',t=>!isOpen(t)]};
+  const list = S.trips.map((t,i)=>[t,i]).filter(([t])=>F[filter][1](t)).sort((a,b)=>b[0].date.localeCompare(a[0].date));
+  return '<header class="top"><h1>Рейсы</h1><div class="sub">'+S.trips.length+' в таблице</div></header><div class="pad">'+
+    '<p style="margin:0 0 8px"><button class="btn alt" data-go="clients">Клиенты ('+allClients().length+')</button></p>'+
+    '<div class="chips">'+Object.entries(F).map(([k,[n]])=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(k===filter)+'">'+n+'</button>').join('')+'</div>'+
+    '<div class="list">'+(list.length?list.map(([t,i])=>card(t,i)).join(''):'<div class="empty">Здесь пока нет рейсов</div>')+'</div></div>';
+}
+
+let draft = null;
+function blank(){ return {date:todayStr(),client:'',route:'',cur:'KZT',sum:'',driver:'',other:'',form:'От прибыли',katya:false,carrier:'',status:'Ждём оплату',due:'',paid:'',comment:''}; }
+function dl(id,arr){ return '<datalist id="'+id+'">'+arr.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>'; }
+function newTrip(){
+  draft = draft || blank();
+  const ed = !!draft.row;
+  const recent = []; const seen = {};
+  S.trips.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.row-a.row).forEach(t=>{ const k=t.client+'|'+t.route; if(!seen[k] && recent.length<6){ seen[k]=1; recent.push(t); } });
+  const qr = (!ed && recent.length) ? '<h2 style="margin:4px 0 8px;font-size:15px">Повторить рейс</h2><div class="qr">'+recent.map(t=>'<button type="button" data-rep="'+t.row+'"><b>'+esc(t.client)+'</b><span>'+esc(t.route)+' · '+money(t.sum,t.cur)+'</span></button>').join('')+'</div>' : '';
+  return '<header class="top"><h1>'+(ed?'Правка рейса':'Новый рейс')+'</h1><div class="sub">'+(ed?'Строка '+draft.row+' в листе «Перевозки»':'Попадёт строкой в лист «Перевозки»')+'</div></header><div class="pad">'+qr+'<form id="f">'+
+    '<label>Клиент<input id="client" list="dl-c" required autocomplete="off" value="'+esc(draft.client)+'"></label>'+
+    '<label>Направление<input id="route" list="dl-r" required autocomplete="off" value="'+esc(draft.route)+'"></label>'+
+    '<div class="two"><label>Дата<input id="date" type="date" required value="'+esc(draft.date)+'"></label>'+
+    '<label>Валюта<select id="cur">'+['KZT','USD','RUB','EUR'].map(c=>'<option'+(c===draft.cur?' selected':'')+'>'+c+'</option>').join('')+'</select></label></div>'+
+    '<div class="two"><label>Сумма оплаты<input id="sum" inputmode="decimal" required value="'+esc(draft.sum)+'"></label>'+
+    '<label>Оплата водителю<input id="driver" inputmode="decimal" required value="'+esc(draft.driver)+'"></label></div>'+
+    '<label>Прочие расходы<input id="other" inputmode="decimal" placeholder="0" value="'+esc(draft.other)+'"></label>'+
+    '<div><label style="margin-bottom:6px">Форма налогов</label><div class="seg">'+FORMS.map(f=>'<button type="button" data-form="'+f+'" aria-pressed="'+(f===draft.form)+'">'+f+'</button>').join('')+'</div></div>'+
+    '<label class="chk"><input id="katya" type="checkbox"'+(draft.katya?' checked':'')+'> Рейс с Катей (прибыль пополам)</label>'+
+    '<label>Водитель / перевозчик<input id="carrier" list="dl-v" autocomplete="off" value="'+esc(draft.carrier)+'"></label>'+
+    '<label>Срок оплаты клиентом<input id="due" type="date" value="'+esc(draft.due)+'"></label>'+
+    '<label>Комментарий<input id="comment" value="'+esc(draft.comment)+'"></label>'+
+    '<div class="calc" id="calc"></div>'+
+    '<button class="btn" type="submit">'+(ed?'Сохранить изменения':'Сохранить рейс')+'</button>'+(ed?'<button class="btn alt" type="button" data-cancel style="margin-top:8px">Отмена</button>':'')+'</form>'+
+    dl('dl-c',S.clients)+dl('dl-r',S.routes)+dl('dl-v',S.carriers)+'</div>';
+}
+const num = v => +String(v).replace(/\s/g,'').replace(',','.') || 0;
+function readForm(){ ['client','route','date','cur','sum','driver','other','carrier','due','comment'].forEach(k=>{ const el=document.getElementById(k); if(el) draft[k]=el.value; }); const k=document.getElementById('katya'); if(k) draft.katya=k.checked; }
+function showCalc(){
+  const el = document.getElementById('calc'); if(!el) return;
+  const t = {...draft, sum:num(draft.sum), driver:num(draft.driver), other:num(draft.other)}, c = calc(t);
+  el.innerHTML = '<div class="row"><span>Налог</span><span>'+money(c.tax,t.cur)+'</span></div>'+
+    (t.katya?'<div class="row"><span>Доля Кати</span><span>'+money(c.katya,t.cur)+'</span></div>':'')+
+    '<div class="row tot"><span>Прибыль</span><span>'+money(c.profit,t.cur)+'</span></div>'+
+    (t.cur!=='KZT'?'<div class="row" style="opacity:.8;font-size:14px"><span>В тенге</span><span>'+fmt.format(c.profit*c.fx)+' ₸</span></div>':'');
+}
+
+function detail(i){
+  const t = S.trips[i], c = calc(t);
+  const rows = [['Дата',ru(t.date)],['Направление',t.route],['Сумма оплаты',money(t.sum,t.cur)],['Водителю',money(t.driver,t.cur)],['Прочие расходы',money(t.other||0,t.cur)],['Форма налогов',t.form||'От прибыли'],['Налог',money(c.tax,t.cur)],['Прибыль',money(c.profit,t.cur)]];
+  if(t.katya) rows.push(['Доля Кати',money(c.katya,t.cur)]);
+  rows.push(['Перевозчик',t.carrier||'—'],['Статус',t.status||'Ждём оплату'],['Срок оплаты',ru(t.due)||'—'],['Оплачено клиентом',ru(t.paid)||'—']);
+  if(t.comment) rows.push(['Комментарий',t.comment]);
+  const btns = [];
+  if(!t.paid) btns.push('<button class="btn" data-st="Клиент оплатил" data-i="'+i+'">Клиент оплатил</button>');
+  if(t.status!=='Водителю оплачено'&&t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Водителю оплачено" data-i="'+i+'">Водителю оплачено</button>');
+  if(t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Закрыто" data-i="'+i+'">Закрыть рейс</button>');
+  btns.push('<div class="two-b"><button class="btn alt" data-edit="'+i+'">Изменить</button><button class="btn alt" data-repeat="'+i+'">Повторить</button></div>');
+  btns.push('<button class="btn danger" data-del="'+i+'">Удалить рейс</button>');
+  btns.push('<button class="btn alt" data-close>Готово</button>');
+  document.getElementById('sheet').innerHTML = '<div class="sheet" data-close><div role="dialog" aria-label="Рейс"><div class="row"><h2 style="margin:0"><button class="cl-link" data-client="'+esc(t.client)+'">'+esc(t.client)+'</button></h2>'+pill(t)+'</div>'+
+    '<dl>'+rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl><div class="acts">'+btns.join('')+'</div></div></div>';
+}
+
+function allClients(){ return Array.from(new Set(S.clients.concat(S.trips.map(t=>t.client)).filter(Boolean))); }
+function cstat(name){
+  const list = S.trips.filter(t=>t.client===name), now=parse(todayStr());
+  let turn=0, prof=0, debt=0, month=0, last='';
+  list.forEach(t=>{ const c=calc(t); turn+=t.sum*c.fx; prof+=c.profit*c.fx; if(isOpen(t)) debt+=t.sum*c.fx; const d=parse(t.date); if(d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()) month++; if(t.date>last) last=t.date; });
+  return {list, turn, prof, debt, month, last, late: list.some(isLate)};
+}
+function clients(){
+  const rows = allClients().map(n=>[n,cstat(n)]).sort((a,b)=>b[1].debt-a[1].debt || b[1].list.length-a[1].list.length);
+  return '<header class="top"><h1>Клиенты</h1><div class="sub">Сначала те, кто должен больше</div></header><div class="pad"><div class="list">'+
+    rows.map(([n,c])=>'<button class="crow" data-client="'+esc(n)+'"><span><b>'+esc(n)+'</b><small>Рейсов: '+c.list.length+(c.last?' · последний '+ru(c.last):'')+'</small></span><span class="debt'+(c.debt?'':' z')+'"'+(c.late?' style="color:var(--coralInk)"':'')+'>'+(c.debt?fmt.format(c.debt)+' ₸':'долга нет')+'</span></button>').join('')+
+    '</div><p><button class="btn alt" data-go="trips">Назад к рейсам</button></p></div>';
+}
+let curClient = '';
+function waNum(p){ let d=String(p||'').replace(/\D/g,''); if(d.length===11&&d[0]==='8') d='7'+d.slice(1); if(d.length===10) d='7'+d; return d; }
+function client(){
+  const n=curClient, c=cstat(n), info=(S.clientInfo||{})[n]||{};
+  const ph = String(info.phone||'').split(/[,;]/)[0].trim(), w = waNum(ph);
+  const contact = ph ? '<div class="contact"><a class="tel" href="tel:'+esc(ph.replace(/[^\d+]/g,''))+'">Позвонить</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'
+    : '<div class="cinfo">Телефона нет. Добавьте его во вкладке «Клиенты» в таблице, и здесь появятся кнопки «Позвонить» и «WhatsApp».</div>';
+  const extra = [info.contact&&('Контакт: '+info.contact), info.city&&('Город: '+info.city), info.status&&('Статус: '+info.status), info.comment].filter(Boolean);
+  const list = c.list.map(t=>[t,S.trips.indexOf(t)]).sort((a,b)=>b[0].date.localeCompare(a[0].date));
+  return '<header class="top"><h1>'+esc(n)+'</h1><div class="sub">'+(c.last?'Последний рейс '+ru(c.last):'Рейсов пока нет')+'</div></header><div class="pad">'+
+    (extra.length?'<div class="cinfo">'+extra.map(esc).join('<br>')+'</div>':'')+contact+
+    '<div class="cstats"><div><div class="k">Должен нам</div><div class="v"'+(c.late?' style="color:var(--coralInk)"':'')+'>'+fmt.format(c.debt)+' ₸</div></div><div><div class="k">Рейсов всего / в этом месяце</div><div class="v">'+c.list.length+' / '+c.month+'</div></div>'+
+    '<div><div class="k">Оборот</div><div class="v">'+fmt.format(c.turn)+' ₸</div></div><div><div class="k">Наша прибыль</div><div class="v">'+fmt.format(c.prof)+' ₸</div></div></div>'+
+    (list.length?'<p style="margin:0 0 14px"><button class="btn" data-repeat="'+list[0][1]+'">Новый рейс для клиента</button></p>':'')+
+    '<div class="list">'+(list.length?list.map(([t,i])=>card(t,i)).join(''):'<div class="empty">Рейсов пока нет</div>')+'</div>'+
+    '<p><button class="btn alt" data-go="clients">Все клиенты</button></p></div>';
+}
+function startEdit(t){ draft = {...t, origClient:t.client, sum:String(t.sum), driver:String(t.driver), other:t.other?String(t.other):''}; document.getElementById('sheet').innerHTML=''; go('new'); }
+function startRepeat(t){ draft = {...blank(), client:t.client, route:t.route, cur:t.cur, sum:String(t.sum), driver:String(t.driver), other:t.other?String(t.other):'', form:t.form||'От прибыли', katya:!!t.katya, carrier:t.carrier, comment:t.comment}; document.getElementById('sheet').innerHTML=''; go('new'); toast('Проверьте дату и суммы'); }
+function toast(msg){ const d=document.createElement('div'); d.className='toast'; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
+
+function render(){
+  const v = document.getElementById('view');
+  v.innerHTML = view==='home' ? home() : view==='trips' ? trips() : view==='clients' ? clients() : view==='client' ? client() : newTrip();
+  const tab = view==='clients'||view==='client' ? 'trips' : view;
+  ['home','trips','new'].forEach(k=>{ const b=document.getElementById('t-'+k); if(k===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  if(view==='new') showCalc();
+}
+function go(v){ if(draft && draft.row && (v!=='new' || view==='new')) draft=null; view=v; if(v!=='new') refresh(); try{ if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); }catch(_){} render(); window.scrollTo(0,0); }
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if(g){ if(g.dataset.f) filter=g.dataset.f; go(g.dataset.go); return; }
+  const st = e.target.closest('[data-st]');
+  if(st){ const i=+st.dataset.i, t=S.trips[i], s=st.dataset.st; const paid = s==='Клиент оплатил' ? todayStr() : t.paid;
+    api.status(t.row,s,paid,t.client).then(()=>{ t.status=s; t.paid=paid; document.getElementById('sheet').innerHTML=''; render(); toast('Сохранено: '+s); }).catch(err=>toast('Не сохранилось: '+(err&&err.message||err))); return; }
+  if(e.target.closest('[data-close]') && (e.target.hasAttribute('data-close'))){ document.getElementById('sheet').innerHTML=''; return; }
+  const f = e.target.closest('.chip'); if(f){ filter=f.dataset.f; render(); return; }
+  const fm = e.target.closest('[data-form]'); if(fm){ readForm(); draft.form=fm.dataset.form; document.querySelectorAll('[data-form]').forEach(b=>b.setAttribute('aria-pressed', b===fm)); showCalc(); return; }
+  const cl = e.target.closest('[data-client]'); if(cl){ curClient=cl.dataset.client; document.getElementById('sheet').innerHTML=''; go('client'); return; }
+  const ed = e.target.closest('[data-edit]'); if(ed){ startEdit(S.trips[+ed.dataset.edit]); return; }
+  const rp = e.target.closest('[data-repeat]'); if(rp){ startRepeat(S.trips[+rp.dataset.repeat]); return; }
+  const qr = e.target.closest('[data-rep]'); if(qr){ const t=S.trips.find(x=>x.row===+qr.dataset.rep); if(t) startRepeat(t); return; }
+  if(e.target.closest('[data-cancel]')){ draft=null; go('trips'); return; }
+  const dl = e.target.closest('[data-del]');
+  if(dl){ const i=+dl.dataset.del, t=S.trips[i];
+    if(!dl.dataset.sure){ dl.dataset.sure='1'; dl.textContent='Точно удалить? Нажмите ещё раз'; return; }
+    dl.disabled=true; dl.textContent='Удаляю…';
+    api.del(t.row,t.client).then(()=>{ S.trips.splice(i,1); document.getElementById('sheet').innerHTML=''; render(); toast('Рейс удалён'); refresh(); })
+      .catch(err=>{ dl.disabled=false; dl.textContent='Удалить рейс'; delete dl.dataset.sure; toast('Не удалилось: '+(err&&err.message||err)); }); return; }
+  const c = e.target.closest('.card'); if(c){ detail(+c.dataset.i); }
+});
+document.addEventListener('input', e => { if(e.target.closest('#f')){ readForm(); showCalc(); } });
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.getElementById('sheet').innerHTML=''; });
+document.addEventListener('submit', e => {
+  e.preventDefault(); readForm();
+  const t = {...draft, sum:num(draft.sum), driver:num(draft.driver), other:num(draft.other)};
+  if(!t.client||!t.route||!t.sum){ toast('Заполните клиента, направление и сумму'); return; }
+  const btn = e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Сохраняю…';
+  if(t.row){
+    api.update(t).then(()=>{ const i=S.trips.findIndex(x=>x.row===t.row); if(i>=0) S.trips[i]={...S.trips[i],...t}; draft=null; go('trips'); toast('Изменения сохранены'); refresh(); })
+      .catch(err => { btn.disabled=false; btn.textContent='Сохранить изменения'; toast('Не сохранилось: '+(err&&err.message||err)); });
+    return;
+  }
+  api.add(t).then(row => { t.row = row || (Math.max(5,...S.trips.map(x=>x.row))+1); S.trips.push(t); draft=null; filter='all'; go('trips'); toast(LIVE?'Рейс добавлен в таблицу':'Рейс добавлен (в макете не сохраняется)'); refresh(); })
+    .catch(err => { btn.disabled=false; btn.textContent='Сохранить рейс'; toast('Не сохранилось: '+(err&&err.message||err)); });
+});
+function refresh(){ if(!S) return; api.load().then(d=>{ S=d; if(!document.querySelector('.sheet') && view!=='new') render(); }).catch(()=>{}); }
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') refresh(); });
+window.addEventListener('hashchange', () => { const h=location.hash.slice(1); if(['home','trips','new'].includes(h) && h!==view){ view=h; render(); } });
+
+start();
+}
+</script>
+</body>
+</html>
