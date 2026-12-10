@@ -158,12 +158,23 @@ document.addEventListener('submit', e => {
   if(e.target.id!=='login') return; e.preventDefault(); e.stopImmediatePropagation();
   localStorage.setItem(KEY, document.getElementById('code').value.trim()); start();
 }, true);
+const VERSION = '6';
+/* Самообновление: если на сервере новая версия, перекачиваем страницу мимо кэша и перезагружаем один раз. */
+function checkUpdate(){
+  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
+    v=String(v).trim(); if(!v || v===VERSION || sessionStorage.getItem('upd')===v) return;
+    sessionStorage.setItem('upd',v);
+    fetch(location.pathname,{cache:'reload'}).then(()=>location.reload()).catch(()=>{});
+  }).catch(()=>{});
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') checkUpdate(); });
 function start(){
   if(!localStorage.getItem(KEY)) return login();
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 5)</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 6)</div>'; });
 }
 
 
