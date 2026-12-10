@@ -149,7 +149,7 @@ function start(){
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+'</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 3)</div>'; });
 }
 
 
