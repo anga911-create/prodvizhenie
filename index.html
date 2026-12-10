@@ -136,7 +136,7 @@ const api = {
 function login(msg){
   document.querySelector('nav.tabs').style.display='none';
   document.getElementById('view').innerHTML='<header class="top"><h1>ПроДвижение</h1><div class="sub">Учёт перевозок</div></header><div class="pad"><form id="login">'+
-    '<label>Код доступа<input id="code" type="password" autocomplete="current-password" required></label>'+
+    '<label>Код доступа<input id="code" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" required></label>'+
     (msg?'<div class="empty" style="color:var(--coralInk)">'+esc(msg)+'</div>':'')+
     '<button class="btn" type="submit" style="margin-top:14px">Войти</button></form></div>';
 }
@@ -149,7 +149,7 @@ function start(){
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 3)</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 4)</div>'; });
 }
 
 
