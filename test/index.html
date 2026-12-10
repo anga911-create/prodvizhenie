@@ -292,7 +292,7 @@ function waNum(p){ let d=String(p||'').replace(/\D/g,''); if(d.length===11&&d[0]
 function client(){
   const n=curClient, c=cstat(n), info=(S.clientInfo||{})[n]||{};
   const ph = String(info.phone||'').split(/[,;]/)[0].trim(), w = waNum(ph);
-  const contact = ph ? '<div class="contact"><a class="tel" href="tel:'+esc(ph.replace(/[^\d+]/g,''))+'">Позвонить</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'
+  const contact = ph ? '<div class="contact"><a class="tel" href="tel:'+esc(w.length===11&&w[0]==='7'?'+'+w:ph.replace(/[^\d+]/g,''))+'">Позвонить</a>'+(w.length>=11?'<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'
     : '<div class="cinfo">Телефона нет. Добавьте его во вкладке «Клиенты» в таблице, и здесь появятся кнопки «Позвонить» и «WhatsApp».</div>';
   const extra = [info.contact&&('Контакт: '+info.contact), info.city&&('Город: '+info.city), info.status&&('Статус: '+info.status), info.comment].filter(Boolean);
   const list = c.list.map(t=>[t,S.trips.indexOf(t)]).sort((a,b)=>b[0].date.localeCompare(a[0].date));
