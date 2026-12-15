@@ -585,6 +585,7 @@ const NEWS = [
     'Перевозчик и водитель раздельно: у компании может быть несколько водителей. Частника пишите «ЧЛ» и имя водителя.',
     'Рейс закрывается сам, когда оплатил клиент и оплачено перевозчику.',
     'Пока загружаются рейсы, по дороге едет грузовичок ПроДвижения.',
+    'Исправлено: при заполнении карточек первый ввод больше не пропадает.',
     'Кнопка «Что нового?»: здесь будут все обновления.']},
   {v:'6', date:'10.12.2026', items:['Приложение обновляется само при открытии.','Значки звонка и WhatsApp, быстрые кнопки в списке клиентов.']},
   {v:'5', date:'10.12.2026', items:['Повтор рейса в одно касание.','Правка и удаление рейса.','Карточка клиента: долг, рейсы, звонок и WhatsApp.']}
@@ -663,7 +664,8 @@ document.addEventListener('submit', e => {
   api.add(t).then(row => { t.row = row || (Math.max(5,...S.trips.map(x=>x.row))+1); S.trips.push(t); draft=null; filter='all'; go('trips'); toast(LIVE?'Рейс добавлен в таблицу':'Рейс добавлен (в макете не сохраняется)'); refresh(); })
     .catch(err => { btn.disabled=false; btn.textContent='Сохранить рейс'; toast('Не сохранилось: '+(err&&err.message||err)); });
 });
-function refresh(){ if(!S) return; api.load().then(d=>{ S=d; if(!document.querySelector('.sheet') && view!=='new') render(); }).catch(()=>{}); }
+function editing(){ const a=document.activeElement; return ['new','party','driverf'].includes(view) || !!document.querySelector('#view form') || !!(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)); }
+function refresh(){ if(!S) return; api.load().then(d=>{ S=d; if(!document.querySelector('.sheet') && !editing()) render(); }).catch(()=>{}); }
 document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') refresh(); });
 window.addEventListener('hashchange', () => { const h=location.hash.slice(1); if(['home','trips','new','debts','stats'].includes(h) && h!==view){ view=h; render(); } });
 
