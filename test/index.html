@@ -123,11 +123,30 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;f
 .contact .tel{background:var(--deep);color:#fff}.contact .wa{background:#25d366;color:#fff}.cinfo{font-size:14px;color:var(--mute);margin:-4px 0 12px;line-height:1.5}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:10}
 @media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
+
+.ld{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62vh;gap:18px;padding:20px}
+.ld-scene{position:relative;width:300px;height:120px;overflow:hidden}
+.ld-road{position:absolute;left:0;right:0;bottom:14px;height:4px;background:repeating-linear-gradient(90deg,var(--mute) 0 16px,transparent 16px 30px);background-size:30px 4px;opacity:.55;animation:ldRoad .5s linear infinite}
+.ld-pin{position:absolute;bottom:22px;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--deep)}
+.ld-pin.a{left:6px;opacity:.35}.ld-pin.b{right:6px;background:var(--coral)}
+.ld-truck{position:absolute;left:50%;bottom:16px;width:150px;margin-left:-75px;animation:ldBump .35s ease-in-out infinite alternate}
+.ld-truck .w{transform-box:fill-box;transform-origin:center;animation:ldSpin .5s linear infinite}
+.ld-puff{position:absolute;left:calc(50% - 86px);bottom:26px;width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:0;animation:ldPuff 1s ease-out infinite}
+.ld-puff.p2{animation-delay:.5s}
+.ld-txt{position:relative;height:22px;width:260px;text-align:center;color:var(--mute);font-weight:600}
+.ld-txt span{position:absolute;left:0;right:0;opacity:0;animation:ldTxt 6s infinite}
+.ld-txt span:nth-child(2){animation-delay:2s}.ld-txt span:nth-child(3){animation-delay:4s}
+@keyframes ldRoad{to{background-position:-30px 0}}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldBump{to{transform:translateY(-1.5px)}}
+@keyframes ldPuff{0%{opacity:.45;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-26px,-10px) scale(1.8)}}
+@keyframes ldTxt{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ld-road,.ld-truck,.ld-truck .w,.ld-puff{animation:none}.ld-txt span{animation:none}.ld-txt span:first-child{opacity:1}}
 </style>
 </head>
 <body><div style="position:fixed;top:0;left:0;right:0;z-index:20;background:#ff5a3c;color:#fff;text-align:center;font:700 12px/22px sans-serif;padding-top:env(safe-area-inset-top,0px)">ТЕСТ · данные из тестовой таблицы</div><div style="height:22px"></div>
 <div class="app">
-  <main id="view"><div class="pad empty">Загружаю рейсы…</div></main>
+  <main id="view"><div class="ld" role="status" aria-label="Загружаю рейсы"><div class="ld-scene"><span class="ld-pin a"></span><span class="ld-pin b"></span><div class="ld-road"></div><span class="ld-puff"></span><span class="ld-puff p2"></span><svg class="ld-truck" viewBox="0 0 110 54" aria-hidden="true"><rect x="2" y="8" width="70" height="32" rx="3" fill="var(--deep)"/><text x="37" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#d7ff3a" font-family="system-ui,sans-serif">ПРО→</text><path d="M75 16h17l10 12v12H75z" fill="var(--ink)"/><path d="M80 20h11l7 8H80z" fill="#cfe1ff"/><rect x="2" y="40" width="102" height="4" rx="1" fill="var(--ink)"/><g class="w"><circle cx="14" cy="46" r="7" fill="var(--ink)"/><circle cx="14" cy="46" r="2.6" fill="var(--bg)"/><rect x="13.2" y="40.5" width="1.6" height="3.4" fill="var(--bg)"/></g><g class="w"><circle cx="30" cy="46" r="7" fill="var(--ink)"/><circle cx="30" cy="46" r="2.6" fill="var(--bg)"/><rect x="29.2" y="40.5" width="1.6" height="3.4" fill="var(--bg)"/></g><g class="w"><circle cx="88" cy="46" r="7" fill="var(--ink)"/><circle cx="88" cy="46" r="2.6" fill="var(--bg)"/><rect x="87.2" y="40.5" width="1.6" height="3.4" fill="var(--bg)"/></g></svg></div><div class="ld-txt"><span>Загружаю рейсы…</span><span>Проверяю маршруты…</span><span>Считаю прибыль…</span></div></div></main>
 </div>
 <nav class="tabs" aria-label="Разделы"><div>
   <button id="t-home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Итоги</button>
@@ -229,7 +248,7 @@ document.addEventListener('submit', e => {
   if(e.target.id!=='login') return; e.preventDefault(); e.stopImmediatePropagation();
   localStorage.setItem(KEY, document.getElementById('code').value.trim()); start();
 }, true);
-const VERSION = '11';
+const VERSION = '12';
 /* Самообновление: если на сервере новая версия, перекачиваем страницу мимо кэша и перезагружаем один раз. */
 function checkUpdate(){
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
@@ -240,12 +259,13 @@ function checkUpdate(){
 }
 checkUpdate();
 document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') checkUpdate(); });
+const LOADER = document.getElementById('view').innerHTML;
 function start(){
   if(!localStorage.getItem(KEY)) return login();
   document.querySelector('nav.tabs').style.display='';
-  document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
+  document.getElementById('view').innerHTML=LOADER;
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new','debts','stats'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 11)</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 12)</div>'; });
 }
 
 
@@ -556,7 +576,7 @@ function stats(){
     '</div>';
 }
 const NEWS = [
-  {v:'11', date:'15.12.2026', items:[
+  {v:'12', date:'15.12.2026', items:[
     'Стадия перевозки: грузовичок на линии маршрута показывает, где груз. Меняется кнопками в карточке рейса.',
     'Раздел «Долги»: кто должен нам и кому платим мы. Красная цифра на вкладке, если есть просрочка.',
     'Раздел «Аналитика»: прибыль по месяцам, лучшие клиенты, направления и перевозчики.',
@@ -564,6 +584,7 @@ const NEWS = [
     'Клиентов и перевозчиков можно добавлять и править прямо в приложении.',
     'Перевозчик и водитель раздельно: у компании может быть несколько водителей. Частника пишите «ЧЛ» и имя водителя.',
     'Рейс закрывается сам, когда оплатил клиент и оплачено перевозчику.',
+    'Пока загружаются рейсы, по дороге едет грузовичок ПроДвижения.',
     'Кнопка «Что нового?»: здесь будут все обновления.']},
   {v:'6', date:'10.12.2026', items:['Приложение обновляется само при открытии.','Значки звонка и WhatsApp, быстрые кнопки в списке клиентов.']},
   {v:'5', date:'10.12.2026', items:['Повтор рейса в одно касание.','Правка и удаление рейса.','Карточка клиента: долг, рейсы, звонок и WhatsApp.']}
