@@ -124,29 +124,28 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;f
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:10}
 @media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 
-.ld{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62vh;gap:18px;padding:20px}
-.ld-scene{position:relative;width:300px;height:120px;overflow:hidden}
-.ld-road{position:absolute;left:0;right:0;bottom:14px;height:4px;background:repeating-linear-gradient(90deg,var(--mute) 0 16px,transparent 16px 30px);background-size:30px 4px;opacity:.55;animation:ldRoad .5s linear infinite}
-.ld-pin{position:absolute;bottom:22px;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--deep)}
-.ld-pin.a{left:6px;opacity:.35}.ld-pin.b{right:6px;background:var(--coral)}
-.ld-truck{position:absolute;left:50%;bottom:16px;width:150px;margin-left:-75px;animation:ldBump .35s ease-in-out infinite alternate}
-.ld-truck .w{transform-box:fill-box;transform-origin:center;animation:ldSpin .5s linear infinite}
-.ld-puff{position:absolute;left:calc(50% - 86px);bottom:26px;width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:0;animation:ldPuff 1s ease-out infinite}
-.ld-puff.p2{animation-delay:.5s}
-.ld-txt{position:relative;height:22px;width:260px;text-align:center;color:var(--mute);font-weight:600}
-.ld-txt span{position:absolute;left:0;right:0;opacity:0;animation:ldTxt 6s infinite}
-.ld-txt span:nth-child(2){animation-delay:2s}.ld-txt span:nth-child(3){animation-delay:4s}
-@keyframes ldRoad{to{background-position:-30px 0}}
-@keyframes ldSpin{to{transform:rotate(360deg)}}
-@keyframes ldBump{to{transform:translateY(-1.5px)}}
-@keyframes ldPuff{0%{opacity:.45;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-26px,-10px) scale(1.8)}}
-@keyframes ldTxt{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.ld-road,.ld-truck,.ld-truck .w,.ld-puff{animation:none}.ld-txt span{animation:none}.ld-txt span:first-child{opacity:1}}
+
+.ld{padding:22px 16px 0;display:flex;flex-direction:column;gap:14px}
+.ld-hero{position:relative;height:200px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#4d6bff 0%,#2446ff 45%,#1222a8 100%);box-shadow:0 18px 40px -18px rgba(36,70,255,.6)}
+.ld-hero svg{position:absolute;inset:0;width:100%;height:100%}
+.ld-hero .cap{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff}
+.ld-hero .cap b{font-size:20px;letter-spacing:-.3px;display:block;height:26px;overflow:hidden;position:relative;width:250px;white-space:nowrap}
+.ld-hero .cap b span{position:absolute;left:0;opacity:0;animation:ldTxt 6s infinite}
+.ld-hero .cap b span:nth-child(2){animation-delay:2s}.ld-hero .cap b span:nth-child(3){animation-delay:4s}
+.ld-hero .cap small{display:block;font-size:12px;opacity:.7;font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
+.ld-hero .brand{font-weight:900;font-size:12px;letter-spacing:.5px;color:#d7ff3a;background:rgba(0,0,0,.25);padding:6px 9px;border-radius:10px;backdrop-filter:blur(6px)}
+.ld-draw{stroke-dasharray:520;stroke-dashoffset:520;animation:ldDraw 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.ld-sk{height:74px;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--line) 50%,var(--card) 70%);background-size:300% 100%;animation:ldSh 1.4s ease-in-out infinite}
+.ld-sk:nth-child(3){opacity:.7}.ld-sk:nth-child(4){opacity:.4}
+@keyframes ldDraw{0%{stroke-dashoffset:520;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:520;opacity:0}}
+@keyframes ldSh{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes ldTxt{0%{opacity:0;transform:translateY(10px)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.ld-draw{animation:none;stroke-dashoffset:0}.ld-sk{animation:none}.ld-hero .cap b span{animation:none}.ld-hero .cap b span:first-child{opacity:1}}
 </style>
 </head>
 <body><div style="position:fixed;top:0;left:0;right:0;z-index:20;background:#ff5a3c;color:#fff;text-align:center;font:700 12px/22px sans-serif;padding-top:env(safe-area-inset-top,0px)">ТЕСТ · данные из тестовой таблицы</div><div style="height:22px"></div>
 <div class="app">
-  <main id="view"><div class="ld" role="status" aria-label="Загружаю рейсы"><div class="ld-scene"><span class="ld-pin a"></span><span class="ld-pin b"></span><div class="ld-road"></div><span class="ld-puff"></span><span class="ld-puff p2"></span><svg class="ld-truck" viewBox="0 0 110 54" aria-hidden="true"><rect x="2" y="8" width="70" height="32" rx="3" fill="var(--deep)"/><text x="37" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#d7ff3a" font-family="system-ui,sans-serif">ПРО→</text><path d="M75 16h17l10 12v12H75z" fill="var(--ink)"/><path d="M80 20h11l7 8H80z" fill="#cfe1ff"/><rect x="2" y="40" width="102" height="4" rx="1" fill="var(--ink)"/><g class="w"><circle cx="14" cy="46" r="7" fill="var(--ink)"/><circle cx="14" cy="46" r="2.6" fill="var(--bg)"/><rect x="13.2" y="40.5" width="1.6" height="3.4" fill="var(--bg)"/></g><g class="w"><circle cx="30" cy="46" r="7" fill="var(--ink)"/><circle cx="30" cy="46" r="2.6" fill="var(--bg)"/><rect x="29.2" y="40.5" width="1.6" height="3.4" fill="var(--bg)"/></g><g class="w"><circle cx="88" cy="46" r="7" fill="var(--ink)"/><circle cx="88" cy="46" r="2.6" fill="var(--bg)"/><rect x="87.2" y="40.5" width="1.6" height="3.4" fill="var(--bg)"/></g></svg></div><div class="ld-txt"><span>Загружаю рейсы…</span><span>Проверяю маршруты…</span><span>Считаю прибыль…</span></div></div></main>
+  <main id="view"><div class="ld" role="status" aria-label="Загружаю рейсы"><div class="ld-hero"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="ldg" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity=".16"/></pattern><linearGradient id="ldl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#d7ff3a"/></linearGradient><filter id="ldb" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="360" height="200" fill="url(#ldg)"/><path d="M44 88 C 110 88, 120 30, 190 40 S 290 20, 318 26" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path class="ld-draw" d="M44 88 C 110 88, 120 30, 190 40 S 290 20, 318 26" fill="none" stroke="url(#ldl)" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="88" r="5" fill="#fff"/><circle cx="44" cy="88" r="10" fill="none" stroke="#fff" stroke-opacity=".35"/><circle cx="318" cy="26" r="6" fill="#d7ff3a"><animate attributeName="r" values="6;7.5;6" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="318" cy="26" r="6" fill="none" stroke="#d7ff3a" stroke-width="2"><animate attributeName="r" values="6;22" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.6s" repeatCount="indefinite"/></circle><g><circle r="12" fill="#d7ff3a" opacity=".55" filter="url(#ldb)"/><circle r="5.5" fill="#d7ff3a"/><circle r="2.2" fill="#1222a8"/><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1;1" keyTimes="0;.55;.85;1" calcMode="spline" keySplines=".65 0 .35 1;0 0 1 1;0 0 1 1" path="M44 88 C 110 88, 120 30, 190 40 S 290 20, 318 26"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.55;.85;1" dur="2.4s" repeatCount="indefinite"/></g></svg><div class="cap"><div><small>ПроДвижение</small><b><span>Загружаю рейсы</span><span>Прокладываю маршруты</span><span>Считаю прибыль</span></b></div><span class="brand">ПРО→</span></div></div><div class="ld-sk"></div><div class="ld-sk"></div><div class="ld-sk"></div></div></main>
 </div>
 <nav class="tabs" aria-label="Разделы"><div>
   <button id="t-home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Итоги</button>
@@ -584,7 +583,7 @@ const NEWS = [
     'Клиентов и перевозчиков можно добавлять и править прямо в приложении.',
     'Перевозчик и водитель раздельно: у компании может быть несколько водителей. Частника пишите «ЧЛ» и имя водителя.',
     'Рейс закрывается сам, когда оплатил клиент и оплачено перевозчику.',
-    'Пока загружаются рейсы, по дороге едет грузовичок ПроДвижения.',
+    'Новая заставка загрузки: маршрут прокладывается прямо на экране.',
     'Исправлено: при заполнении карточек первый ввод больше не пропадает.',
     'Кнопка «Что нового?»: здесь будут все обновления.']},
   {v:'6', date:'10.12.2026', items:['Приложение обновляется само при открытии.','Значки звонка и WhatsApp, быстрые кнопки в списке клиентов.']},
