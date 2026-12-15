@@ -50,7 +50,10 @@ h2{font-size:20px;margin:24px 0 10px}
 .card>.row:first-child{padding-top:12px}
 .card .rt{display:block}
 .card .way{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px 14px 4px;font-weight:800;font-size:17px;letter-spacing:-.01em}
-.way i{height:2px;background:repeating-linear-gradient(90deg,var(--deep) 0 6px,transparent 6px 10px);position:relative}
+.way i{min-width:60px;height:2px;background:linear-gradient(var(--deep),var(--deep)) 0 0/var(--p,0%) 100% no-repeat,repeating-linear-gradient(90deg,color-mix(in srgb,var(--deep) 55%,transparent) 0 6px,transparent 6px 10px);position:relative}
+.way i b{position:absolute;top:50%;left:calc(14px + (100% - 28px) * var(--f,0));transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--card);z-index:1}
+.way.s2 i::after{background:var(--deep)}
+.stg{display:inline-block;font-size:12px;font-weight:700;color:var(--limeInk);background:var(--lime);border-radius:99px;padding:2px 8px;margin-right:6px;vertical-align:1px}.stg.s0{color:var(--mute);background:var(--line)}.stg.s2{color:var(--okInk);background:var(--okBg)}
 .way i::before,.way i::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--deep)}.way i::before{left:-2px}.way i::after{right:-2px;background:var(--bg);border:2px solid var(--deep);box-sizing:border-box}
 .card .tear{border-top:2px dashed var(--line);margin:10px 0 0;position:relative}
 .card .prof{padding:10px 14px 12px}
@@ -81,8 +84,8 @@ input:focus,select:focus{border-color:var(--deep);outline:none}
 .btn{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;padding:12px 16px;background:var(--deep);color:#fff;cursor:pointer;width:100%}
 .btn.alt{background:var(--card);color:var(--ink)}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
-.tabs div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:436px;background:var(--ink);border-radius:22px;padding:6px;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.tabs button{font:inherit;font-size:12px;font-weight:600;background:none;border:0;color:color-mix(in srgb,var(--bg) 60%,transparent);min-height:52px;cursor:pointer;display:grid;place-items:center;gap:0;border-radius:16px}
+.tabs div{display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;align-items:center;width:100%;max-width:436px;background:var(--ink);border-radius:22px;padding:6px;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tabs button{font:inherit;font-size:11px;font-weight:600;background:none;border:0;color:color-mix(in srgb,var(--bg) 60%,transparent);min-height:52px;cursor:pointer;display:grid;place-items:center;gap:0;border-radius:16px}
 .tabs button[aria-current=page]{color:var(--bg)}
 .tabs svg{width:22px;height:22px}
 .tabs .plus{padding:0 6px}.tabs .plus span{width:52px;height:52px;border-radius:16px;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:30px;line-height:1}
@@ -90,6 +93,17 @@ input:focus,select:focus{border-color:var(--deep);outline:none}
 .sheet>div{background:var(--bg);width:100%;max-width:460px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;font-size:15px;background:var(--card);border-radius:16px;padding:14px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .acts{display:grid;gap:8px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0}.seg3 button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:12px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;padding:4px}.seg3 button[aria-pressed=true]{background:var(--deep);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.news{font:inherit;font-size:13px;font-weight:700;border:0;background:var(--lime);color:var(--limeInk);border-radius:99px;padding:7px 12px;cursor:pointer;position:relative}.news.dot::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+.hero button.tile{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border-radius:16px;padding:12px 14px}
+.grp{margin:0 0 18px}.grp h3{display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:16px}.grp h3 span{font-variant-numeric:tabular-nums}.grp .late{color:var(--coralInk)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 16px}.kpi>div{background:var(--card);border-radius:14px;padding:12px}.kpi .k{font-size:12px;color:var(--mute)}.kpi .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;align-items:end;height:150px;border-bottom:1px solid var(--line);margin-top:8px}.bars button{all:unset;cursor:pointer;height:100%;display:flex;align-items:flex-end;justify-content:center}.bars button i{display:block;width:70%;max-width:34px;min-height:2px;background:var(--deep);border-radius:4px 4px 0 0;opacity:.55}.bars button[aria-pressed=true] i{opacity:1}
+.bl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}.cap{font-size:14px;margin:10px 0 18px;min-height:20px}
+.top5{display:grid;gap:10px;margin:0 0 20px}.top5 .r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}.top5 .r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top5 .r span{font-weight:700;font-variant-numeric:tabular-nums}.top5 .r small{grid-column:1/-1;color:var(--mute);font-size:12px}.top5 .r i{grid-column:1/-1;display:block;height:6px;border-radius:0 4px 4px 0;background:var(--deep)}
+.upd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:var(--lime);color:var(--limeInk);border-radius:16px;padding:14px 16px;border-left:4px solid var(--deep)}.upd b{display:block;font-size:16px}.upd span{font-size:14px}
+@media (prefers-reduced-motion:no-preference){.news.dot{animation:pulse 1.6s ease-in-out 3}@keyframes pulse{50%{transform:scale(1.08)}}}
+.chlog h3{margin:14px 0 6px;font-size:15px}.chlog ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
 .btn.danger{background:var(--coralBg);color:var(--coralInk)}
 .acts .two-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .qr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -2px}
@@ -98,7 +112,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;f
 .cl-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .crow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--card);border:0;border-radius:16px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
 .crow b{display:block;font-size:16px}.crow small{color:var(--mute);font-size:13px}.crow .debt{flex:none;font-weight:700;font-variant-numeric:tabular-nums}.crow .debt.z{color:var(--mute);font-weight:500}
-.cstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.cstats div{background:var(--card);border-radius:14px;padding:12px}.cstats .k{font-size:12px;color:var(--mute)}.cstats .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.cstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}.cstats>div{background:var(--card);border-radius:14px;padding:12px}.cstats .k{font-size:12px;color:var(--mute)}.cstats .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:700;text-decoration:none}
 .crow-w{display:flex;gap:8px;align-items:stretch}.crow-w .crow{flex:1;min-width:0}.qa{display:flex;gap:6px}.qa a{display:flex;align-items:center;justify-content:center;width:48px;border-radius:16px;color:#fff}.qa .tel{background:var(--deep)}.qa .wa{background:#25d366}
 .contact .tel{background:var(--deep);color:#fff}.contact .wa{background:#25d366;color:#fff}.cinfo{font-size:14px;color:var(--mute);margin:-4px 0 12px;line-height:1.5}
@@ -112,8 +126,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;f
 </div>
 <nav class="tabs" aria-label="Разделы"><div>
   <button id="t-home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Итоги</button>
-  <button id="t-new" class="plus" data-go="new" aria-label="Новый рейс"><span>+</span></button>
   <button id="t-trips" data-go="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h12v9H3zM15 10h4l2 3v3h-6z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Рейсы</button>
+  <button id="t-new" class="plus" data-go="new" aria-label="Новый рейс"><span>+</span></button>
+  <button id="t-debts" data-go="debts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/></svg>Долги</button>
+  <button id="t-stats" data-go="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Аналитика</button>
 </div></nav>
 <div id="sheet"></div>
 <script>
@@ -145,7 +161,8 @@ const api = {
   add: t => call('add', {trip:t}),
   status: (row,status,paid,client) => call('status', {row,status,paid,client}),
   update: t => call('update', {trip:t}),
-  del: (row,client) => call('delete', {row,client})
+  del: (row,client) => call('delete', {row,client}),
+  stage: (row,stage,client) => call('stage', {row,stage,client})
 };
 function login(msg){
   document.querySelector('nav.tabs').style.display='none';
@@ -158,7 +175,7 @@ document.addEventListener('submit', e => {
   if(e.target.id!=='login') return; e.preventDefault(); e.stopImmediatePropagation();
   localStorage.setItem(KEY, document.getElementById('code').value.trim()); start();
 }, true);
-const VERSION = '6';
+const VERSION = '7';
 /* Самообновление: если на сервере новая версия, перекачиваем страницу мимо кэша и перезагружаем один раз. */
 function checkUpdate(){
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
@@ -173,8 +190,8 @@ function start(){
   if(!localStorage.getItem(KEY)) return login();
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
-  api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 6)</div>'; });
+  api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new','debts','stats'].includes(h)?h:'home'; render(); })
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 7)</div>'; });
 }
 
 
@@ -189,16 +206,22 @@ const isLate = t => t.due && !t.paid && t.status!=='Закрыто' && parse(t.d
 const isOpen = t => t.status!=='Закрыто' && !t.paid;
 const money = (v,cur) => fmt.format(v)+' '+(cur==='KZT'?'₸':cur==='USD'?'$':cur==='EUR'?'€':cur==='RUB'?'₽':cur);
 
+const STAGES = ['Ожидает погрузки','В пути','Доставлен'];
+const stageOf = t => STAGES.includes(t.stage) ? t.stage : (t.date && t.date < todayStr() ? 'Доставлен' : 'Ожидает погрузки');
+const stageIdx = t => STAGES.indexOf(stageOf(t));
+const driverPaid = t => t.status==='Водителю оплачено' || t.status==='Закрыто';
+const TRUCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg>';
 function pill(t){
   if(isLate(t)) return '<span class="pill p-late">Просрочка</span>';
   return t.status==='Закрыто'||t.status==='Водителю оплачено' ? '<span class="pill p-ok">'+esc(t.status)+'</span>' : '<span class="pill p-wait">'+esc(t.status||'Ждём оплату')+'</span>';
 }
 function card(t,i){
   const c = calc(t), parts = String(t.route||'').split(/\s*[–—-]\s*/);
-  const way = parts.length>1 ? '<div class="way"><span>'+esc(parts[0])+'</span><i></i><span>'+esc(parts.slice(1).join(' – '))+'</span></div>' : '<div class="way"><span>'+esc(t.route)+'</span></div>';
+  const si = stageIdx(t), line = '<i style="--p:'+(si*50)+'%;--f:'+(si/2)+'" title="'+esc(STAGES[si])+'"><b>'+TRUCK+'</b></i>';
+  const way = '<div class="way s'+si+'"><span>'+esc(parts.length>1?parts[0]:t.route)+'</span>'+line+'<span>'+esc(parts.length>1?parts.slice(1).join(' – '):'')+'</span></div>';
   return '<button class="card'+(isLate(t)?' late':'')+'" data-i="'+i+'">'+
     '<div class="row"><span class="cl">'+esc(t.client)+'</span>'+pill(t)+'</div>'+way+
-    '<div class="row"><span class="rt">'+ru(t.date)+(t.carrier?' · '+esc(t.carrier):'')+'</span><span class="amt">'+money(t.sum,t.cur)+'</span></div>'+
+    '<div class="row"><span class="rt"><span class="stg s'+si+'">'+STAGES[si]+'</span>'+ru(t.date)+(t.carrier?' · '+esc(t.carrier):'')+'</span><span class="amt">'+money(t.sum,t.cur)+'</span></div>'+
     '<div class="tear"></div><div class="prof">Прибыль <b>'+money(c.profit,t.cur)+'</b>'+(t.katya?' · Кате '+money(c.katya,t.cur):'')+'</div></button>';
 }
 function home(){
@@ -213,10 +236,14 @@ function home(){
   const pace = diff>=0 ? (diff>0?'опережаем на '+diff:'идём точно по плану') : 'отстаём на '+(-diff);
   let cells=''; for(let d=1; d<=dim; d++){ const cls=['d']; if(byDay[d]) cls.push('on'); else if(d>now.getDate()) cls.push('fut'); if(d===now.getDate()) cls.push('today'); if(byDay[d]>1) cls.push('many'); cells+='<div class="'+cls.join(' ')+'" title="'+d+(byDay[d]?' · рейсов: '+byDay[d]:'')+'">'+d+(byDay[d]>1?'<em>'+byDay[d]+'</em>':'')+'</div>'; }
   const waiting = S.trips.map((t,i)=>[t,i]).filter(([t])=>isOpen(t)).sort((a,b)=>isLate(b[0])-isLate(a[0])).slice(0,3);
-  return '<header class="top"><h1>'+MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)+' '+y+'</h1><div class="sub">Все суммы в тенге по курсу из таблицы</div>'+
+  let weOwe=0; S.trips.forEach(t=>{ if(!driverPaid(t)) weOwe += (+t.driver||0)*calc(t).fx; });
+  const unseen = (localStorage.getItem('pd_seen_test')||'') !== NEWS[0].v;
+  return '<header class="top"><div class="hd"><h1>'+MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)+' '+y+'</h1><button class="news'+(unseen?' dot':'')+'" data-news>Что нового?</button></div><div class="sub">Все суммы в тенге по курсу из таблицы</div>'+
+    (unseen?'<button class="upd" data-news style="margin-top:10px"><b>Приложение обновилось</b><span>Нажмите, чтобы посмотреть, что нового</span></button>':'')+
     '<div class="hero"><div class="main"><div class="k">Прибыль за месяц</div><div class="v">'+fmt.format(prof)+' ₸</div></div>'+
     '<div><div class="k">Рейсов / план</div><div class="v">'+mine.length+' / '+dim+'</div></div><div><div class="k">Оборот</div><div class="v">'+fmt.format(turn)+'</div></div>'+
-    '<div><div class="k">Доля Кати</div><div class="v">'+fmt.format(kat)+'</div></div><div><div class="k">Нам должны</div><div class="v">'+fmt.format(owed)+'</div></div></div>'+
+    '<div><div class="k">Доля Кати</div><div class="v">'+fmt.format(kat)+'</div></div><div><div class="k">Маржа</div><div class="v">'+(turn?(prof/turn*100).toFixed(1).replace('.',','):'0')+'%</div></div>'+
+    '<button class="tile" data-go="debts" data-d="in"><div class="k">Нам должны ›</div><div class="v">'+fmt.format(owed)+'</div></button><button class="tile" data-go="debts" data-d="out"><div class="k">Мы должны ›</div><div class="v">'+fmt.format(weOwe)+'</div></button></div>'+
     '<div class="strip"><div class="days">'+cells+'</div><div class="legend">План: не меньше '+dim+' рейсов за месяц. Сделано '+done+', к сегодня нужно '+need+', '+pace+'. Осталось '+Math.max(dim-done,0)+'.</div></div></header>'+
     (LIVE?'':'<div class="demo">Это макет на ваших рейсах из таблицы (на 09.12). Изменения здесь не сохраняются.</div>')+
     '<div class="pad"><h2>Ждут оплаты</h2><div class="list">'+(waiting.length?waiting.map(([t,i])=>card(t,i)).join(''):'<div class="empty">Все рейсы оплачены</div>')+'</div>'+
@@ -273,11 +300,13 @@ function detail(i){
   const t = S.trips[i], c = calc(t);
   const rows = [['Дата',ru(t.date)],['Направление',t.route],['Сумма оплаты',money(t.sum,t.cur)],['Водителю',money(t.driver,t.cur)],['Прочие расходы',money(t.other||0,t.cur)],['Форма налогов',t.form||'От прибыли'],['Налог',money(c.tax,t.cur)],['Прибыль',money(c.profit,t.cur)]];
   if(t.katya) rows.push(['Доля Кати',money(c.katya,t.cur)]);
-  rows.push(['Перевозчик',t.carrier||'—'],['Статус',t.status||'Ждём оплату'],['Срок оплаты',ru(t.due)||'—'],['Оплачено клиентом',ru(t.paid)||'—']);
+  rows.push(['Перевозчик',t.carrier||'—'],['Стадия',stageOf(t)],['Статус',t.status||'Ждём оплату'],['Срок оплаты',ru(t.due)||'—'],['Оплачено клиентом',ru(t.paid)||'—']);
   if(t.comment) rows.push(['Комментарий',t.comment]);
   const btns = [];
-  if(!t.paid) btns.push('<button class="btn" data-st="Клиент оплатил" data-i="'+i+'">Клиент оплатил</button>');
-  if(t.status!=='Водителю оплачено'&&t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Водителю оплачено" data-i="'+i+'">Водителю оплачено</button>');
+  const si = stageIdx(t);
+  btns.push('<div class="seg3">'+STAGES.map((n,k)=>'<button data-stage="'+n+'" data-i="'+i+'" aria-pressed="'+(k===si)+'">'+n+'</button>').join('')+'</div>');
+  if(!t.paid && t.status!=='Закрыто') btns.push('<button class="btn" data-st="Клиент оплатил" data-i="'+i+'">Клиент оплатил</button>');
+  if(!driverPaid(t)) btns.push('<button class="btn alt" data-st="Водителю оплачено" data-i="'+i+'">Водителю оплачено</button>');
   if(t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Закрыто" data-i="'+i+'">Закрыть рейс</button>');
   btns.push('<div class="two-b"><button class="btn alt" data-edit="'+i+'">Изменить</button><button class="btn alt" data-repeat="'+i+'">Повторить</button></div>');
   btns.push('<button class="btn danger" data-del="'+i+'">Удалить рейс</button>');
@@ -321,25 +350,87 @@ function client(){
 }
 function startEdit(t){ draft = {...t, origClient:t.client, sum:String(t.sum), driver:String(t.driver), other:t.other?String(t.other):''}; document.getElementById('sheet').innerHTML=''; go('new'); }
 function startRepeat(t){ draft = {...blank(), client:t.client, route:t.route, cur:t.cur, sum:String(t.sum), driver:String(t.driver), other:t.other?String(t.other):'', form:t.form||'От прибыли', katya:!!t.katya, carrier:t.carrier, comment:t.comment}; document.getElementById('sheet').innerHTML=''; go('new'); toast('Проверьте дату и суммы'); }
+let debtTab='in';
+function debts(){
+  const groups={}, add=(k,t,i,v)=>{ (groups[k]=groups[k]||{sum:0,late:false,items:[]}); groups[k].sum+=v; groups[k].late=groups[k].late||isLate(t); groups[k].items.push([t,i]); };
+  let total=0;
+  S.trips.forEach((t,i)=>{ const fx=calc(t).fx;
+    if(debtTab==='in' && isOpen(t)){ const v=t.sum*fx; total+=v; add(t.client,t,i,v); }
+    if(debtTab==='out' && !driverPaid(t)){ const v=(+t.driver||0)*fx; total+=v; add(t.carrier||'Перевозчик не указан',t,i,v); } });
+  const list=Object.entries(groups).sort((a,b)=>b[1].late-a[1].late||b[1].sum-a[1].sum);
+  return '<header class="top"><h1>Долги</h1><div class="sub">'+(debtTab==='in'?'Клиенты, которые ещё не оплатили':'Водители и перевозчики, которым мы ещё не заплатили')+'</div></header><div class="pad">'+
+    '<div class="seg3" style="grid-template-columns:1fr 1fr;margin:0 0 12px"><button data-dt="in" aria-pressed="'+(debtTab==='in')+'">Нам должны</button><button data-dt="out" aria-pressed="'+(debtTab==='out')+'">Мы должны</button></div>'+
+    '<div class="kpi"><div><div class="k">Всего</div><div class="v">'+fmt.format(total)+' ₸</div></div><div><div class="k">'+(debtTab==='in'?'Клиентов':'Получателей')+' / рейсов</div><div class="v">'+list.length+' / '+list.reduce((n,g)=>n+g[1].items.length,0)+'</div></div></div>'+
+    (list.length?list.map(([k,g])=>'<div class="grp"><h3>'+(debtTab==='in'?'<button class="cl-link" data-client="'+esc(k)+'">'+esc(k)+'</button>':esc(k))+'<span class="'+(g.late?'late':'')+'">'+fmt.format(g.sum)+' ₸</span></h3><div class="list">'+g.items.map(([t,i])=>card(t,i)).join('')+'</div></div>').join('')
+      :'<div class="empty">'+(debtTab==='in'?'Все клиенты рассчитались':'Мы никому не должны')+'</div>')+'</div>';
+}
+let period='m0', selMonth=null;
+function stats(){
+  const now=parse(todayStr()), ym=d=>d.getFullYear()*12+d.getMonth(), cur=ym(now);
+  const P={m0:['Этот месяц',k=>k===cur],m1:['Прошлый',k=>k===cur-1],q:['3 месяца',k=>k>cur-3&&k<=cur],y:['Год',k=>k>cur-12&&k<=cur],all:['Всё',()=>true]};
+  const inP = S.trips.filter(t=>{ const d=parse(t.date); return d && P[period][1](ym(d)); });
+  let turn=0, prof=0; inP.forEach(t=>{ const c=calc(t); turn+=t.sum*c.fx; prof+=c.profit*c.fx; });
+  const agg=key=>{ const m={}; inP.forEach(t=>{ const c=calc(t), k=key(t)||'—'; m[k]=m[k]||{n:0,turn:0,prof:0,drv:0}; m[k].n++; m[k].drv+=(+t.driver||0)*c.fx; m[k].turn+=t.sum*c.fx; m[k].prof+=c.profit*c.fx; }); return Object.entries(m); };
+  const top=(rows,by,label)=>{ rows.sort((a,b)=>b[1][by]-a[1][by]); rows=rows.slice(0,5); const mx=Math.max(1,...rows.map(r=>r[1][by]));
+    return rows.length ? '<div class="top5">'+rows.map(([k,v])=>'<div class="r"><b>'+esc(k)+'</b><span>'+(by==='n'?v.n+' рейс.':fmt.format(v.prof)+' ₸')+'</span><i style="width:'+Math.max(2,v[by]/mx*100)+'%"></i><small>'+label(v)+'</small></div>').join('')+'</div>' : '<div class="empty">Нет рейсов за период</div>'; };
+  const mlabel=v=>v.n+' рейс. · оборот '+fmt.format(v.turn)+' ₸ · маржа '+(v.turn?(v.prof/v.turn*100).toFixed(1).replace('.',','):'0')+'%';
+  // 6 months chart
+  const months=[]; for(let k=5;k>=0;k--){ const d=new Date(now.getFullYear(),now.getMonth()-k,1); months.push({k:ym(d),d,n:0,prof:0}); }
+  S.trips.forEach(t=>{ const d=parse(t.date); if(!d) return; const mm=months.find(x=>x.k===ym(d)); if(mm){ mm.n++; mm.prof+=calc(t).profit*calc(t).fx; } });
+  const mx=Math.max(1,...months.map(x=>x.prof)); const sel=months.find(x=>String(x.k)===selMonth)||months[5];
+  const dimOf=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  return '<header class="top"><h1>Аналитика</h1><div class="sub">Суммы в тенге, прибыль — наша доля</div></header><div class="pad">'+
+    '<div class="chips">'+Object.entries(P).map(([k,[n]])=>'<button class="chip" data-per="'+k+'" aria-pressed="'+(k===period)+'">'+n+'</button>').join('')+'</div>'+
+    '<div class="kpi"><div><div class="k">Рейсов</div><div class="v">'+inP.length+'</div></div><div><div class="k">Оборот</div><div class="v">'+fmt.format(turn)+' ₸</div></div>'+
+    '<div><div class="k">Прибыль</div><div class="v">'+fmt.format(prof)+' ₸</div></div><div><div class="k">Средняя маржа</div><div class="v">'+(turn?(prof/turn*100).toFixed(1).replace('.',','):'0')+'%</div></div>'+
+    '<div style="grid-column:1/-1"><div class="k">Прибыль на один рейс</div><div class="v">'+fmt.format(inP.length?prof/inP.length:0)+' ₸</div></div></div>'+
+    '<h2>Прибыль по месяцам</h2><div class="bars" role="group" aria-label="Прибыль по месяцам">'+months.map(x=>'<button data-m="'+x.k+'" aria-pressed="'+(x===sel)+'" aria-label="'+MONTHS[x.d.getMonth()]+': '+fmt.format(x.prof)+' ₸"><i style="height:'+(x.prof>0?Math.max(2,x.prof/mx*100):0)+'%"></i></button>').join('')+'</div>'+
+    '<div class="bl">'+months.map(x=>'<span>'+MONTHS[x.d.getMonth()].slice(0,3)+'</span>').join('')+'</div>'+
+    '<div class="cap"><b>'+MONTHS[sel.d.getMonth()][0].toUpperCase()+MONTHS[sel.d.getMonth()].slice(1)+' '+sel.d.getFullYear()+':</b> прибыль '+fmt.format(sel.prof)+' ₸, рейсов '+sel.n+' из '+dimOf(sel.d)+' по плану</div>'+
+    '<h2>Клиенты по прибыли</h2>'+top(agg(t=>t.client),'prof',mlabel)+
+    '<h2>Направления по прибыли</h2>'+top(agg(t=>t.route),'prof',mlabel)+
+    '<h2>Перевозчики по числу рейсов</h2>'+top(agg(t=>t.carrier||'Не указан'),'n',v=>'оплата водителю '+fmt.format(v.drv)+' ₸ · оборот '+fmt.format(v.turn)+' ₸')+
+    '</div>';
+}
+const NEWS = [
+  {v:'7', date:'15.12.2026', items:['Стадия перевозки прямо на линии маршрута: грузовичок показывает, где груз. Стадию меняют кнопками в карточке рейса.','Раздел «Долги»: кто должен нам и кому должны мы (водителям).','Раздел «Аналитика»: прибыль по месяцам, лучшие клиенты и направления, средняя маржа.','Когда оплатил и клиент, и мы водителю, рейс закрывается сам.','Кнопка «Что нового?» — вы здесь.']},
+  {v:'6', date:'10.12.2026', items:['Приложение обновляется само при открытии.','Значки звонка и WhatsApp, быстрые кнопки в списке клиентов.']},
+  {v:'5', date:'10.12.2026', items:['Повтор рейса в одно касание.','Правка и удаление рейса.','Карточка клиента: долг, рейсы, звонок и WhatsApp.']}
+];
+function showNews(){
+  localStorage.setItem('pd_seen_test', NEWS[0].v);
+  document.getElementById('sheet').innerHTML='<div class="sheet" data-close><div role="dialog" aria-label="Что нового"><h2 style="margin:0">Что нового</h2><div class="chlog">'+
+    NEWS.map(n=>'<h3>'+n.date+'</h3><ul>'+n.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('')+'</div><div class="acts" style="margin-top:16px"><button class="btn alt" data-close>Понятно</button></div></div></div>';
+  if(view==='home') render();
+}
 function toast(msg){ const d=document.createElement('div'); d.className='toast'; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
 
 function render(){
   const v = document.getElementById('view');
-  v.innerHTML = view==='home' ? home() : view==='trips' ? trips() : view==='clients' ? clients() : view==='client' ? client() : newTrip();
+  v.innerHTML = view==='home' ? home() : view==='trips' ? trips() : view==='clients' ? clients() : view==='client' ? client() : view==='debts' ? debts() : view==='stats' ? stats() : newTrip();
   const tab = view==='clients'||view==='client' ? 'trips' : view;
-  ['home','trips','new'].forEach(k=>{ const b=document.getElementById('t-'+k); if(k===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  ['home','trips','new','debts','stats'].forEach(k=>{ const b=document.getElementById('t-'+k); if(k===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   if(view==='new') showCalc();
 }
 function go(v){ if(draft && draft.row && (v!=='new' || view==='new')) draft=null; view=v; if(v!=='new') refresh(); try{ if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); }catch(_){} render(); window.scrollTo(0,0); }
 
 document.addEventListener('click', e => {
-  const g = e.target.closest('[data-go]'); if(g){ if(g.dataset.f) filter=g.dataset.f; go(g.dataset.go); return; }
+  const g = e.target.closest('[data-go]'); if(g){ if(g.dataset.f) filter=g.dataset.f; if(g.dataset.d) debtTab=g.dataset.d; go(g.dataset.go); return; }
   const st = e.target.closest('[data-st]');
-  if(st){ const i=+st.dataset.i, t=S.trips[i], s=st.dataset.st; const paid = s==='Клиент оплатил' ? todayStr() : t.paid;
+  if(st){ const i=+st.dataset.i, t=S.trips[i]; let s=st.dataset.st; const paid = s==='Клиент оплатил' ? todayStr() : t.paid;
+    if((s==='Клиент оплатил' && t.status==='Водителю оплачено') || (s==='Водителю оплачено' && t.paid)) s='Закрыто';
     api.status(t.row,s,paid,t.client).then(()=>{ t.status=s; t.paid=paid; document.getElementById('sheet').innerHTML=''; render(); toast('Сохранено: '+s); }).catch(err=>toast('Не сохранилось: '+(err&&err.message||err))); return; }
   if(e.target.closest('[data-close]') && (e.target.hasAttribute('data-close'))){ document.getElementById('sheet').innerHTML=''; return; }
   const f = e.target.closest('.chip'); if(f){ filter=f.dataset.f; render(); return; }
   const fm = e.target.closest('[data-form]'); if(fm){ readForm(); draft.form=fm.dataset.form; document.querySelectorAll('[data-form]').forEach(b=>b.setAttribute('aria-pressed', b===fm)); showCalc(); return; }
+  const sg = e.target.closest('[data-stage]');
+  if(sg){ const i=+sg.dataset.i, t=S.trips[i], v=sg.dataset.stage; if(stageOf(t)===v && t.stage===v) return;
+    document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed', b===sg));
+    api.stage(t.row,v,t.client).then(()=>{ t.stage=v; render(); toast('Стадия: '+v); }).catch(err=>{ toast('Не сохранилось: '+(err&&err.message||err)); detail(i); }); return; }
+  if(e.target.closest('[data-news]')){ showNews(); return; }
+  const dd = e.target.closest('[data-dt]'); if(dd){ debtTab=dd.dataset.dt; render(); return; }
+  const pr = e.target.closest('[data-per]'); if(pr){ period=pr.dataset.per; selMonth=null; render(); return; }
+  const bm = e.target.closest('[data-m]'); if(bm){ selMonth=bm.dataset.m; render(); return; }
   const cl = e.target.closest('[data-client]'); if(cl){ curClient=cl.dataset.client; document.getElementById('sheet').innerHTML=''; go('client'); return; }
   const ed = e.target.closest('[data-edit]'); if(ed){ startEdit(S.trips[+ed.dataset.edit]); return; }
   const rp = e.target.closest('[data-repeat]'); if(rp){ startRepeat(S.trips[+rp.dataset.repeat]); return; }
@@ -370,7 +461,7 @@ document.addEventListener('submit', e => {
 });
 function refresh(){ if(!S) return; api.load().then(d=>{ S=d; if(!document.querySelector('.sheet') && view!=='new') render(); }).catch(()=>{}); }
 document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') refresh(); });
-window.addEventListener('hashchange', () => { const h=location.hash.slice(1); if(['home','trips','new'].includes(h) && h!==view){ view=h; render(); } });
+window.addEventListener('hashchange', () => { const h=location.hash.slice(1); if(['home','trips','new','debts','stats'].includes(h) && h!==view){ view=h; render(); } });
 
 start();
 }
