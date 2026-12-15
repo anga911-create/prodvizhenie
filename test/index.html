@@ -125,27 +125,29 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 16px;f
 @media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 
 
+
 .ld{padding:22px 16px 0;display:flex;flex-direction:column;gap:14px}
-.ld-hero{position:relative;height:200px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#4d6bff 0%,#2446ff 45%,#1222a8 100%);box-shadow:0 18px 40px -18px rgba(36,70,255,.6)}
-.ld-hero svg{position:absolute;inset:0;width:100%;height:100%}
-.ld-hero .cap{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff}
-.ld-hero .cap b{font-size:20px;letter-spacing:-.3px;display:block;height:26px;overflow:hidden;position:relative;width:250px;white-space:nowrap}
-.ld-hero .cap b span{position:absolute;left:0;opacity:0;animation:ldTxt 6s infinite}
-.ld-hero .cap b span:nth-child(2){animation-delay:2s}.ld-hero .cap b span:nth-child(3){animation-delay:4s}
-.ld-hero .cap small{display:block;font-size:12px;opacity:.7;font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
-.ld-hero .brand{font-weight:900;font-size:12px;letter-spacing:.5px;color:#d7ff3a;background:rgba(0,0,0,.25);padding:6px 9px;border-radius:10px;backdrop-filter:blur(6px)}
-.ld-draw{stroke-dasharray:520;stroke-dashoffset:520;animation:ldDraw 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.ld-hero{position:relative;border-radius:26px;background:#d7ff3a;color:#0b0c10;padding:24px 22px 20px;box-shadow:0 18px 40px -22px rgba(120,150,0,.7);overflow:hidden}
+.ld-logo{font-family:"Arial Black","Helvetica Neue",Arial,system-ui,sans-serif;font-weight:900;font-size:46px;line-height:.92;letter-spacing:-1.5px;text-transform:uppercase}
+.ld-logo span{display:block}
+.ld-logo span:last-child{font-size:37px;letter-spacing:-1px}
+.ld-arr{position:relative;height:22px;margin:16px 0 12px}
+.ld-line{position:absolute;left:0;top:8px;height:6px;width:0;background:#0b0c10;border-radius:1px;animation:ldArr 2s cubic-bezier(.7,0,.25,1) infinite}
+.ld-line::after{content:"";position:absolute;right:-12px;top:-8px;border-left:16px solid #0b0c10;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.ld-st{font:700 12px/16px ui-monospace,Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;height:16px;position:relative}
+.ld-st span{position:absolute;left:0;opacity:0;animation:ldTxt 6s infinite}
+.ld-st span:nth-child(2){animation-delay:2s}.ld-st span:nth-child(3){animation-delay:4s}
 .ld-sk{height:74px;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--line) 50%,var(--card) 70%);background-size:300% 100%;animation:ldSh 1.4s ease-in-out infinite}
 .ld-sk:nth-child(3){opacity:.7}.ld-sk:nth-child(4){opacity:.4}
-@keyframes ldDraw{0%{stroke-dashoffset:520;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:520;opacity:0}}
+@keyframes ldArr{0%{width:0;opacity:1}60%{width:calc(100% - 12px);opacity:1}85%{width:calc(100% - 12px);opacity:0}100%{width:0;opacity:0}}
 @keyframes ldSh{0%{background-position:100% 0}100%{background-position:0 0}}
-@keyframes ldTxt{0%{opacity:0;transform:translateY(10px)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.ld-draw{animation:none;stroke-dashoffset:0}.ld-sk{animation:none}.ld-hero .cap b span{animation:none}.ld-hero .cap b span:first-child{opacity:1}}
+@keyframes ldTxt{0%{opacity:0;transform:translateY(8px)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.ld-line{animation:none;width:calc(100% - 12px)}.ld-sk{animation:none}.ld-st span{animation:none}.ld-st span:first-child{opacity:1}}
 </style>
 </head>
 <body><div style="position:fixed;top:0;left:0;right:0;z-index:20;background:#ff5a3c;color:#fff;text-align:center;font:700 12px/22px sans-serif;padding-top:env(safe-area-inset-top,0px)">ТЕСТ · данные из тестовой таблицы</div><div style="height:22px"></div>
 <div class="app">
-  <main id="view"><div class="ld" role="status" aria-label="Загружаю рейсы"><div class="ld-hero"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="ldg" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity=".16"/></pattern><linearGradient id="ldl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#d7ff3a"/></linearGradient><filter id="ldb" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="360" height="200" fill="url(#ldg)"/><path d="M44 88 C 110 88, 120 30, 190 40 S 290 20, 318 26" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path class="ld-draw" d="M44 88 C 110 88, 120 30, 190 40 S 290 20, 318 26" fill="none" stroke="url(#ldl)" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="88" r="5" fill="#fff"/><circle cx="44" cy="88" r="10" fill="none" stroke="#fff" stroke-opacity=".35"/><circle cx="318" cy="26" r="6" fill="#d7ff3a"><animate attributeName="r" values="6;7.5;6" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="318" cy="26" r="6" fill="none" stroke="#d7ff3a" stroke-width="2"><animate attributeName="r" values="6;22" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.6s" repeatCount="indefinite"/></circle><g><circle r="12" fill="#d7ff3a" opacity=".55" filter="url(#ldb)"/><circle r="5.5" fill="#d7ff3a"/><circle r="2.2" fill="#1222a8"/><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1;1" keyTimes="0;.55;.85;1" calcMode="spline" keySplines=".65 0 .35 1;0 0 1 1;0 0 1 1" path="M44 88 C 110 88, 120 30, 190 40 S 290 20, 318 26"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.55;.85;1" dur="2.4s" repeatCount="indefinite"/></g></svg><div class="cap"><div><small>ПроДвижение</small><b><span>Загружаю рейсы</span><span>Прокладываю маршруты</span><span>Считаю прибыль</span></b></div><span class="brand">ПРО→</span></div></div><div class="ld-sk"></div><div class="ld-sk"></div><div class="ld-sk"></div></div></main>
+  <main id="view"><div class="ld" role="status" aria-label="Загружаю рейсы"><div class="ld-hero"><div class="ld-logo"><span>Про</span><span>Движение</span></div><div class="ld-arr"><div class="ld-line"></div></div><div class="ld-st"><span>Загружаю рейсы…</span><span>Прокладываю маршруты…</span><span>Считаю прибыль…</span></div></div><div class="ld-sk"></div><div class="ld-sk"></div><div class="ld-sk"></div></div></main>
 </div>
 <nav class="tabs" aria-label="Разделы"><div>
   <button id="t-home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Итоги</button>
@@ -247,7 +249,7 @@ document.addEventListener('submit', e => {
   if(e.target.id!=='login') return; e.preventDefault(); e.stopImmediatePropagation();
   localStorage.setItem(KEY, document.getElementById('code').value.trim()); start();
 }, true);
-const VERSION = '12';
+const VERSION = '13';
 /* Самообновление: если на сервере новая версия, перекачиваем страницу мимо кэша и перезагружаем один раз. */
 function checkUpdate(){
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
@@ -264,7 +266,7 @@ function start(){
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML=LOADER;
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new','debts','stats'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 12)</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 13)</div>'; });
 }
 
 
@@ -575,7 +577,7 @@ function stats(){
     '</div>';
 }
 const NEWS = [
-  {v:'12', date:'15.12.2026', items:[
+  {v:'13', date:'15.12.2026', items:[
     'Стадия перевозки: грузовичок на линии маршрута показывает, где груз. Меняется кнопками в карточке рейса.',
     'Раздел «Долги»: кто должен нам и кому платим мы. Красная цифра на вкладке, если есть просрочка.',
     'Раздел «Аналитика»: прибыль по месяцам, лучшие клиенты, направления и перевозчики.',
@@ -583,7 +585,7 @@ const NEWS = [
     'Клиентов и перевозчиков можно добавлять и править прямо в приложении.',
     'Перевозчик и водитель раздельно: у компании может быть несколько водителей. Частника пишите «ЧЛ» и имя водителя.',
     'Рейс закрывается сам, когда оплатил клиент и оплачено перевозчику.',
-    'Новая заставка загрузки: маршрут прокладывается прямо на экране.',
+    'Новая заставка загрузки в стиле логотипа.',
     'Исправлено: при заполнении карточек первый ввод больше не пропадает.',
     'Кнопка «Что нового?»: здесь будут все обновления.']},
   {v:'6', date:'10.12.2026', items:['Приложение обновляется само при открытии.','Значки звонка и WhatsApp, быстрые кнопки в списке клиентов.']},
