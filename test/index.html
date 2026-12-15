@@ -219,7 +219,7 @@ document.addEventListener('submit', e => {
   const btn = e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Сохраняю…';
   api.party(d.kind, d.orig, p).then(name=>{
     const key = d.kind==='client'?'clientInfo':'carrierInfo', list = d.kind==='client'?'clients':'carriers', fld = d.kind==='client'?'client':'carrier';
-    S[key] = S[key]||{}; if(d.orig && d.orig!==name){ delete S[key][d.orig]; S.trips.forEach(t=>{ if(t[fld]===d.orig) t[fld]=name; }); S[list]=(S[list]||[]).map(x=>x===d.orig?name:x); }
+    S[key] = S[key]||{}; if(d.orig && d.orig!==name){ delete S[key][d.orig]; S.trips.forEach(t=>{ if(t[fld]===d.orig) t[fld]=name; }); S[list]=(S[list]||[]).map(x=>x===d.orig?name:x); if(d.kind==='carrier') (S.drivers||[]).forEach(x=>{ if(x.company===d.orig) x.company=name; }); }
     const info = {...p}; delete info.name; info.checked = p.checked ? 'TRUE' : 'FALSE'; S[key][name] = info;
     if(!(S[list]||[]).includes(name)) S[list] = (S[list]||[]).concat(name);
     pdraft=null; if(d.kind==='client') curClient=name; else curCarrier=name; go(d.kind); toast('Сохранено');
@@ -229,7 +229,7 @@ document.addEventListener('submit', e => {
   if(e.target.id!=='login') return; e.preventDefault(); e.stopImmediatePropagation();
   localStorage.setItem(KEY, document.getElementById('code').value.trim()); start();
 }, true);
-const VERSION = '10';
+const VERSION = '11';
 /* Самообновление: если на сервере новая версия, перекачиваем страницу мимо кэша и перезагружаем один раз. */
 function checkUpdate(){
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
@@ -245,7 +245,7 @@ function start(){
   document.querySelector('nav.tabs').style.display='';
   document.getElementById('view').innerHTML='<div class="pad empty">Загружаю рейсы…</div>';
   api.load().then(d => { S=d; const h=location.hash.slice(1); view=['home','trips','new','debts','stats'].includes(h)?h:'home'; render(); })
-    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 10)</div>'; });
+    .catch(err => { if(err.code) login(err.message); else document.getElementById('view').innerHTML='<div class="pad empty">Не удалось загрузить таблицу: '+esc(err&&err.message||err)+' (версия 11)</div>'; });
 }
 
 
@@ -263,11 +263,12 @@ const money = (v,cur) => fmt.format(v)+' '+(cur==='KZT'?'₸':cur==='USD'?'$':cu
 const STAGES = ['Ожидает погрузки','В пути','Доставлен'];
 const stageOf = t => STAGES.includes(t.stage) ? t.stage : (t.date && t.date < todayStr() ? 'Доставлен' : 'Ожидает погрузки');
 const stageIdx = t => STAGES.indexOf(stageOf(t));
+const stLabel = s => s==='Водителю оплачено' ? 'Перевозчику оплачено' : s;
 const driverPaid = t => t.status==='Водителю оплачено' || t.status==='Закрыто';
 const TRUCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg>';
 function pill(t){
   if(isLate(t)) return '<span class="pill p-late">Просрочка</span>';
-  return t.status==='Закрыто'||t.status==='Водителю оплачено' ? '<span class="pill p-ok">'+esc(t.status)+'</span>' : '<span class="pill p-wait">'+esc(t.status||'Ждём оплату')+'</span>';
+  return t.status==='Закрыто'||t.status==='Водителю оплачено' ? '<span class="pill p-ok">'+esc(stLabel(t.status))+'</span>' : '<span class="pill p-wait">'+esc(t.status||'Ждём оплату')+'</span>';
 }
 function card(t,i){
   const c = calc(t), parts = String(t.route||'').split(/\s*[–—-]\s*/);
@@ -335,7 +336,7 @@ function newTrip(){
     '<div class="two"><label>Дата<input id="date" type="date" required value="'+esc(draft.date)+'"></label>'+
     '<label>Валюта<select id="cur">'+['KZT','USD','RUB','EUR'].map(c=>'<option'+(c===draft.cur?' selected':'')+'>'+c+'</option>').join('')+'</select></label></div>'+
     '<div class="two"><label>Сумма оплаты<input id="sum" inputmode="decimal" required value="'+esc(draft.sum)+'"></label>'+
-    '<label>Оплата водителю<input id="driver" inputmode="decimal" required value="'+esc(draft.driver)+'"></label></div>'+
+    '<label>Оплата перевозчику<input id="driver" inputmode="decimal" required value="'+esc(draft.driver)+'"></label></div>'+
     '<label>Прочие расходы<input id="other" inputmode="decimal" placeholder="0" value="'+esc(draft.other)+'"></label>'+
     '<div><label style="margin-bottom:6px">Форма налогов</label><div class="seg">'+FORMS.map(f=>'<button type="button" data-form="'+f+'" aria-pressed="'+(f===draft.form)+'">'+f+'</button>').join('')+'</div></div>'+
     '<label class="chk"><input id="katya" type="checkbox"'+(draft.katya?' checked':'')+'> Рейс с Катей (прибыль пополам)</label>'+
@@ -362,15 +363,15 @@ function showCalc(){
 
 function detail(i){
   const t = S.trips[i], c = calc(t);
-  const rows = [['Дата',ru(t.date)],['Направление',t.route],['Сумма оплаты',money(t.sum,t.cur)],['Водителю',money(t.driver,t.cur)],['Прочие расходы',money(t.other||0,t.cur)],['Форма налогов',t.form||'От прибыли'],['Налог',money(c.tax,t.cur)],['Прибыль',money(c.profit,t.cur)]];
+  const rows = [['Дата',ru(t.date)],['Направление',t.route],['Сумма оплаты',money(t.sum,t.cur)],['Перевозчику',money(t.driver,t.cur)],['Прочие расходы',money(t.other||0,t.cur)],['Форма налогов',t.form||'От прибыли'],['Налог',money(c.tax,t.cur)],['Прибыль',money(c.profit,t.cur)]];
   if(t.katya) rows.push(['Доля Кати',money(c.katya,t.cur)]);
-  rows.push(['Перевозчик',t.carrier||'—',t.carrier?'<button class="cl-link" data-carrier="'+esc(t.carrier)+'">'+esc(t.carrier)+'</button>':''],['Водитель',t.driverName||'—',t.driverName?'<span style="display:inline-flex;gap:8px;align-items:center">'+esc(t.driverName)+(quickBtns((dByName(t.driverName)||{}).phone).replace('class="qa"','class="qa sm"'))+'</span>':''],['Стадия',stageOf(t)],['Статус',t.status||'Ждём оплату'],['Срок оплаты',ru(t.due)||'—'],['Оплачено клиентом',ru(t.paid)||'—']);
+  rows.push(['Перевозчик',t.carrier||'—',t.carrier?'<button class="cl-link" data-carrier="'+esc(t.carrier)+'">'+esc(t.carrier)+'</button>':''],['Водитель',t.driverName||'—',t.driverName?'<span style="display:inline-flex;gap:8px;align-items:center">'+esc(t.driverName)+(quickBtns((dByName(t.driverName)||{}).phone).replace('class="qa"','class="qa sm"'))+'</span>':''],['Стадия',stageOf(t)],['Статус',stLabel(t.status||'Ждём оплату')],['Срок оплаты',ru(t.due)||'—'],['Оплачено клиентом',ru(t.paid)||'—']);
   if(t.comment) rows.push(['Комментарий',t.comment]);
   const btns = [];
   const si = stageIdx(t);
   btns.push('<div class="seg3">'+STAGES.map((n,k)=>'<button data-stage="'+n+'" data-i="'+i+'" aria-pressed="'+(k===si)+'">'+n+'</button>').join('')+'</div>');
   if(!t.paid && t.status!=='Закрыто') btns.push('<button class="btn" data-st="Клиент оплатил" data-i="'+i+'">Клиент оплатил</button>');
-  if(!driverPaid(t)) btns.push('<button class="btn alt" data-st="Водителю оплачено" data-i="'+i+'">Водителю оплачено</button>');
+  if(!driverPaid(t)) btns.push('<button class="btn alt" data-st="Водителю оплачено" data-i="'+i+'">Перевозчику оплачено</button>');
   if(t.status!=='Закрыто') btns.push('<button class="btn alt" data-st="Закрыто" data-i="'+i+'">Закрыть рейс</button>');
   btns.push('<div class="two-b"><button class="btn alt" data-edit="'+i+'">Изменить</button><button class="btn alt" data-repeat="'+i+'">Повторить</button></div>');
   btns.push('<button class="btn danger" data-del="'+i+'">Удалить рейс</button>');
@@ -473,10 +474,11 @@ function newCarrierForm(){
   const f=(k,l,ex)=>'<label>'+l+'<input id="n-'+k+'"'+(ex||'')+' autocomplete="off"></label>';
   return '<header class="top"><h1>Новый перевозчик</h1><div class="sub">Компания с водителем или частник</div></header><div class="pad"><form id="nf">'+
     '<label>Компания <span style="font-weight:400">(для частника оставьте пустым)</span><input id="n-company" list="dl-v3" autocomplete="off"></label>'+dl('dl-v3',allCarriers())+
-    f('driver','Водитель',' required')+f('phone','Телефон водителя',' type="tel" inputmode="tel"')+f('car','Машина / госномер')+f('truck','Тип ТС (например, тент 20 т)')+
+    '<div id="n-ex" class="cinfo" style="display:none;margin:-4px 0 10px">Такая компания уже есть: водитель добавится к ней. Данные компании меняются в её карточке.</div>'+
+    f('driver','Водитель',' required')+f('phone','Телефон водителя',' type="tel" inputmode="tel"')+f('car','Машина / госномер')+'<div id="n-co">'+f('truck','Тип ТС (например, тент 20 т)')+
     f('routes','Направления')+f('rate','Ставка-ориентир',' inputmode="decimal"')+
     '<label>Надёжность<select id="n-rating">'+['','Надёжный','Нейтрально','Не работать'].map(o=>'<option value="'+o+'">'+(o||'—')+'</option>').join('')+'</select></label>'+
-    '<label class="chk"><input id="n-checked" type="checkbox"> Проверен (договор, документы)</label>'+f('comment','Комментарий')+
+    '<label class="chk"><input id="n-checked" type="checkbox"> Проверен (договор, документы)</label>'+f('comment','Комментарий')+'</div>'+
     '<button class="btn" type="submit">Сохранить</button><button class="btn alt" type="button" data-go="carriers" style="margin-top:8px">Отмена</button></form></div>';
 }
 function party(){
@@ -519,7 +521,7 @@ function debts(){
     if(debtTab==='in' && isOpen(t)){ const v=t.sum*fx; total+=v; add(t.client,t,i,v); }
     if(debtTab==='out' && !driverPaid(t)){ const v=(+t.driver||0)*fx; total+=v; add(t.carrier||'Перевозчик не указан',t,i,v); } });
   const list=Object.entries(groups).sort((a,b)=>b[1].late-a[1].late||b[1].sum-a[1].sum);
-  return '<header class="top"><h1>Долги</h1><div class="sub">'+(debtTab==='in'?'Клиенты, которые ещё не оплатили':'Водители и перевозчики, которым мы ещё не заплатили')+'</div></header><div class="pad">'+
+  return '<header class="top"><h1>Долги</h1><div class="sub">'+(debtTab==='in'?'Клиенты, которые ещё не оплатили':'Перевозчики, которым мы ещё не заплатили')+'</div></header><div class="pad">'+
     '<div class="seg3" style="grid-template-columns:1fr 1fr;margin:0 0 12px"><button data-dt="in" aria-pressed="'+(debtTab==='in')+'">Нам должны</button><button data-dt="out" aria-pressed="'+(debtTab==='out')+'">Мы должны</button></div>'+
     '<div class="kpi"><div><div class="k">Всего</div><div class="v">'+fmt.format(total)+' ₸</div></div><div><div class="k">'+(debtTab==='in'?'Клиентов':'Получателей')+' / рейсов</div><div class="v">'+list.length+' / '+list.reduce((n,g)=>n+g[1].items.length,0)+'</div></div></div>'+
     (list.length?list.map(([k,g])=>'<div class="grp"><h3>'+(debtTab==='in'?'<button class="cl-link" data-client="'+esc(k)+'">'+esc(k)+'</button>':(k==='Перевозчик не указан'?esc(k):'<button class="cl-link" data-carrier="'+esc(k)+'">'+esc(k)+'</button>'))+'<span class="'+(g.late?'late':'')+'">'+fmt.format(g.sum)+' ₸</span></h3><div class="list">'+g.items.map(([t,i])=>card(t,i)).join('')+'</div></div>').join('')
@@ -550,10 +552,11 @@ function stats(){
     '<div class="cap"><b>'+MONTHS[sel.d.getMonth()][0].toUpperCase()+MONTHS[sel.d.getMonth()].slice(1)+' '+sel.d.getFullYear()+':</b> прибыль '+fmt.format(sel.prof)+' ₸, рейсов '+sel.n+' из '+dimOf(sel.d)+' по плану</div>'+
     '<h2>Клиенты по прибыли</h2>'+top(agg(t=>t.client),'prof',mlabel)+
     '<h2>Направления по прибыли</h2>'+top(agg(t=>t.route),'prof',mlabel)+
-    '<h2>Перевозчики по числу рейсов</h2>'+top(agg(t=>t.carrier||'Не указан'),'n',v=>'оплата водителю '+fmt.format(v.drv)+' ₸ · оборот '+fmt.format(v.turn)+' ₸')+
+    '<h2>Перевозчики по числу рейсов</h2>'+top(agg(t=>t.carrier||'Не указан'),'n',v=>'оплата перевозчикам '+fmt.format(v.drv)+' ₸ · оборот '+fmt.format(v.turn)+' ₸')+
     '</div>';
 }
 const NEWS = [
+  {v:'11', date:'15.12.2026', items:['Оплата теперь называется «Оплата перевозчику» и «Перевозчику оплачено»: деньги идут компании или частнику, а не конкретному водителю.','Выбрали водителя в рейсе: компания подставится сама, даже если там была другая.','Переименовали компанию: её водители остаются при ней.','Новый перевозчик для уже существующей компании просто добавляет ей водителя.']},
   {v:'10', date:'15.12.2026', items:['Перевозчик и водитель теперь отдельно: при создании перевозчика сначала компания (для частника пусто), потом водитель. В рейсе тоже два поля.','В карточке перевозчика есть список его водителей с кнопками звонка и WhatsApp и кнопка «+ Добавить водителя».','В рейсе водитель показывается рядом с перевозчиком, позвонить ему можно прямо из карточки рейса.']},
   {v:'9', date:'15.12.2026', items:['Клиентов и перевозчиков можно добавлять и править прямо в приложении: кнопки «+ Добавить» в списках и «Изменить данные» в карточке. Всё сохраняется в таблицу.','Если переименовать клиента или перевозчика, имя поменяется и во всех его рейсах.']},
   {v:'8', date:'15.12.2026', items:['Поиск по рейсам: по клиенту, направлению, перевозчику или комментарию.','Красный счётчик на вкладке «Долги», когда есть просроченные оплаты.','Карточка перевозчика: телефон, транспорт, все рейсы, сколько мы ему должны, кнопки звонка и WhatsApp. Список перевозчиков — в разделе «Рейсы».']},
@@ -616,9 +619,9 @@ document.addEventListener('click', e => {
       .catch(err=>{ dl.disabled=false; dl.textContent='Удалить рейс'; delete dl.dataset.sure; toast('Не удалилось: '+(err&&err.message||err)); }); return; }
   const c = e.target.closest('.card'); if(c){ detail(+c.dataset.i); }
 });
-document.addEventListener('input', e => { if(e.target.id==='q'){ query=e.target.value; const l=document.getElementById('tlist'); if(l) l.innerHTML=tripList(); return; } if(e.target.closest('#f')){ readForm();
+document.addEventListener('input', e => { if(e.target.id==='n-company'){ const ex=allCarriers().includes(e.target.value.trim()); document.getElementById('n-ex').style.display=ex?'':'none'; document.getElementById('n-co').style.display=ex?'none':''; return; } if(e.target.id==='q'){ query=e.target.value; const l=document.getElementById('tlist'); if(l) l.innerHTML=tripList(); return; } if(e.target.closest('#f')){ readForm();
     if(e.target.id==='carrier'){ const dl=document.getElementById('dl-d'); if(dl) dl.innerHTML=driverOpts(draft.carrier); }
-    if(e.target.id==='driverName'){ const d=(S.drivers||[]).find(x=>x.name===draft.driverName); const c=document.getElementById('carrier'); if(d&&d.company&&c&&!c.value){ c.value=d.company; draft.carrier=d.company; } }
+    if(e.target.id==='driverName'){ const d=(S.drivers||[]).find(x=>x.name===draft.driverName); const c=document.getElementById('carrier'); if(d&&d.company&&c&&c.value.trim()!==d.company){ const was=c.value.trim(); c.value=d.company; draft.carrier=d.company; if(was) toast('Перевозчик заменён на «'+d.company+'»: это его водитель'); } }
     showCalc(); } });
 document.addEventListener('keydown', e => { if(e.key==='Escape') document.getElementById('sheet').innerHTML=''; });
 document.addEventListener('submit', e => {
