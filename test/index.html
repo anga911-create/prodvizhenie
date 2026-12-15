@@ -181,7 +181,7 @@ function login(msg){
 document.addEventListener('submit', e => {
   if(e.target.id!=='nf') return; e.preventDefault(); e.stopImmediatePropagation();
   const v = k => { const el=document.getElementById('n-'+k); return el.type==='checkbox'?el.checked:el.value.trim(); };
-  const company=v('company'), driverN=v('driver');
+  const company=/^чл\.?$/i.test(v('company'))?'':v('company'), driverN=v('driver');
   if(!driverN){ toast('Укажите водителя'); return; }
   const btn = e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Сохраняю…';
   const common = {truck:v('truck'), routes:v('routes'), rate:v('rate'), rating:v('rating'), checked:v('checked'), comment:v('comment')};
@@ -191,9 +191,9 @@ document.addEventListener('submit', e => {
     p = (exists ? Promise.resolve(company) : api.party('carrier','',{name:company, ...common}))
       .then(()=>api.driver('',{name:driverN, phone:v('phone'), company, car:v('car'), comment:''}));
   } else {
-    p = api.party('carrier','',{name:driverN, phone:v('phone'), ...common, truck:[common.truck,v('car')].filter(Boolean).join(' · ')});
+    p = api.party('carrier','',{name:'ЧЛ '+driverN, phone:v('phone'), ...common, truck:[common.truck,v('car')].filter(Boolean).join(' · ')});
   }
-  p.then(()=>{ const name = company||driverN;
+  p.then(()=>{ const name = company||('ЧЛ '+driverN);
     if(!S.carriers.includes(name)) S.carriers=S.carriers.concat(name);
     S.carrierInfo=S.carrierInfo||{}; if(!exists) S.carrierInfo[name]={...common, checked:common.checked?'TRUE':'FALSE', phone:company?'':v('phone')};
     if(company) S.drivers=(S.drivers||[]).concat([{name:driverN, phone:v('phone'), company, car:v('car'), comment:''}]);
@@ -341,7 +341,7 @@ function newTrip(){
     '<div><label style="margin-bottom:6px">Форма налогов</label><div class="seg">'+FORMS.map(f=>'<button type="button" data-form="'+f+'" aria-pressed="'+(f===draft.form)+'">'+f+'</button>').join('')+'</div></div>'+
     '<label class="chk"><input id="katya" type="checkbox"'+(draft.katya?' checked':'')+'> Рейс с Катей (прибыль пополам)</label>'+
     '<label>Перевозчик (компания или частник)<input id="carrier" list="dl-v" autocomplete="off" value="'+esc(draft.carrier)+'"></label>'+
-    '<label>Водитель <span style="font-weight:400">(для частника можно не указывать)</span><input id="driverName" list="dl-d" autocomplete="off" value="'+esc(draft.driverName||'')+'"></label>'+
+    '<label>Водитель <span style="font-weight:400">(для ЧЛ обязательно)</span><input id="driverName" list="dl-d" autocomplete="off" value="'+esc(draft.driverName||'')+'"></label>'+
     '<label>Срок оплаты клиентом<input id="due" type="date" value="'+esc(draft.due)+'"></label>'+
     '<label>Комментарий<input id="comment" value="'+esc(draft.comment)+'"></label>'+
     '<div class="calc" id="calc"></div>'+
@@ -473,7 +473,7 @@ function editParty(kind, name){
 function newCarrierForm(){
   const f=(k,l,ex)=>'<label>'+l+'<input id="n-'+k+'"'+(ex||'')+' autocomplete="off"></label>';
   return '<header class="top"><h1>Новый перевозчик</h1><div class="sub">Компания с водителем или частник</div></header><div class="pad"><form id="nf">'+
-    '<label>Компания <span style="font-weight:400">(для частника оставьте пустым)</span><input id="n-company" list="dl-v3" autocomplete="off"></label>'+dl('dl-v3',allCarriers())+
+    '<label>Компания <span style="font-weight:400">(для частника: ЧЛ или пусто)</span><input id="n-company" list="dl-v3" autocomplete="off"></label>'+dl('dl-v3',allCarriers())+
     '<div id="n-ex" class="cinfo" style="display:none;margin:-4px 0 10px">Такая компания уже есть: водитель добавится к ней. Данные компании меняются в её карточке.</div>'+
     f('driver','Водитель',' required')+f('phone','Телефон водителя',' type="tel" inputmode="tel"')+f('car','Машина / госномер')+'<div id="n-co">'+f('truck','Тип ТС (например, тент 20 т)')+
     f('routes','Направления')+f('rate','Ставка-ориентир',' inputmode="decimal"')+
@@ -556,7 +556,7 @@ function stats(){
     '</div>';
 }
 const NEWS = [
-  {v:'11', date:'15.12.2026', items:['Оплата теперь называется «Оплата перевозчику» и «Перевозчику оплачено»: деньги идут компании или частнику, а не конкретному водителю.','Выбрали водителя в рейсе: компания подставится сама, даже если там была другая.','Переименовали компанию: её водители остаются при ней.','Новый перевозчик для уже существующей компании просто добавляет ей водителя.']},
+  {v:'11', date:'15.12.2026', items:['Частник записывается как «ЧЛ Имя»: в карточке нового перевозчика или в рейсе пишите в поле компании/перевозчика просто ЧЛ, а имя в поле «Водитель».','Оплата теперь называется «Оплата перевозчику» и «Перевозчику оплачено»: деньги идут компании или частнику, а не конкретному водителю.','Выбрали водителя в рейсе: компания подставится сама, даже если там была другая.','Переименовали компанию: её водители остаются при ней.','Новый перевозчик для уже существующей компании просто добавляет ей водителя.']},
   {v:'10', date:'15.12.2026', items:['Перевозчик и водитель теперь отдельно: при создании перевозчика сначала компания (для частника пусто), потом водитель. В рейсе тоже два поля.','В карточке перевозчика есть список его водителей с кнопками звонка и WhatsApp и кнопка «+ Добавить водителя».','В рейсе водитель показывается рядом с перевозчиком, позвонить ему можно прямо из карточки рейса.']},
   {v:'9', date:'15.12.2026', items:['Клиентов и перевозчиков можно добавлять и править прямо в приложении: кнопки «+ Добавить» в списках и «Изменить данные» в карточке. Всё сохраняется в таблицу.','Если переименовать клиента или перевозчика, имя поменяется и во всех его рейсах.']},
   {v:'8', date:'15.12.2026', items:['Поиск по рейсам: по клиенту, направлению, перевозчику или комментарию.','Красный счётчик на вкладке «Долги», когда есть просроченные оплаты.','Карточка перевозчика: телефон, транспорт, все рейсы, сколько мы ему должны, кнопки звонка и WhatsApp. Список перевозчиков — в разделе «Рейсы».']},
@@ -628,6 +628,7 @@ document.addEventListener('submit', e => {
   e.preventDefault(); readForm();
   const t = {...draft, sum:num(draft.sum), driver:num(draft.driver), other:num(draft.other)};
   if(!t.client||!t.route||!t.sum){ toast('Заполните клиента, направление и сумму'); return; }
+  if(/^чл\.?$/i.test(String(t.carrier||'').trim())){ if(!String(t.driverName||'').trim()){ toast('Для ЧЛ укажите имя водителя'); return; } t.carrier='ЧЛ '+t.driverName.trim(); t.driverName=''; }
   const btn = e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Сохраняю…';
   if(t.row){
     api.update(t).then(()=>{ const i=S.trips.findIndex(x=>x.row===t.row); if(i>=0) S.trips[i]={...S.trips[i],...t}; draft=null; go('trips'); toast('Изменения сохранены'); refresh(); })
