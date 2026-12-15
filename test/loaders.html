@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Варианты заставки</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#0b0c10;padding:16px 16px 40px}
+h1{font-size:22px;margin:6px 0 4px}p.s{color:#6b7080;margin:0 0 18px}
+.v{margin:0 0 26px}.v h2{font-size:15px;margin:0 0 8px}.v h2 b{display:inline-block;background:#2446ff;color:#fff;border-radius:8px;padding:2px 8px;margin-right:6px}
+.v small{display:block;color:#6b7080;margin:6px 2px 0;font-size:13px}
+.hero{position:relative;border-radius:26px;background:#d7ff3a;color:#0b0c10;padding:24px 22px 20px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(120,150,0,.7)}
+.logo{font-family:"Arial Black","Helvetica Neue",Arial,system-ui,sans-serif;font-weight:900;font-size:46px;line-height:.92;letter-spacing:-1.5px;text-transform:uppercase;position:relative}
+.logo>span{display:block}.logo>span:last-child{font-size:37px;letter-spacing:-1px}
+.arr{position:relative;height:22px;margin:16px 0 12px}
+.line{position:absolute;left:0;top:8px;height:6px;width:calc(100% - 12px);background:#0b0c10}
+.line::after{content:"";position:absolute;right:-12px;top:-8px;border-left:16px solid #0b0c10;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.st{font:700 12px/16px ui-monospace,Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase}
+
+/* 1 Стрелка тянется */
+.v1 .line{width:0;animation:a1 2s cubic-bezier(.7,0,.25,1) infinite}
+@keyframes a1{0%{width:0;opacity:1}60%{width:calc(100% - 12px);opacity:1}85%{width:calc(100% - 12px);opacity:0}100%{width:0;opacity:0}}
+
+/* 2 Буквы въезжают */
+.v2 .ch{display:inline-block;opacity:0;transform:translateX(-26px) skewX(-18deg);animation:a2 3s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes a2{0%{opacity:0;transform:translateX(-26px) skewX(-18deg)}12%{opacity:1;transform:none}75%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateX(30px) skewX(-18deg)}}
+.v2 .line{transform-origin:left;animation:a2l 3s cubic-bezier(.7,0,.25,1) infinite}
+@keyframes a2l{0%,30%{transform:scaleX(0)}50%,75%{transform:scaleX(1);opacity:1}90%,100%{transform:scaleX(1) translateX(40px);opacity:0}}
+
+/* 3 Дорога бежит */
+.v3 .line{background:repeating-linear-gradient(90deg,#0b0c10 0 22px,transparent 22px 34px);background-size:34px 6px;animation:a3 .6s linear infinite}
+.v3 .line::after{animation:a3h .6s ease-in-out infinite alternate}
+@keyframes a3{to{background-position:34px 0}}
+@keyframes a3h{to{transform:translateX(5px)}}
+.v3 .logo{animation:a3b .3s ease-in-out infinite alternate}
+@keyframes a3b{to{transform:translateY(-1.5px)}}
+
+/* 4 Заливка как прогресс */
+.v4 .logo>span{color:transparent;-webkit-text-stroke:1.6px #0b0c10;background:linear-gradient(90deg,#0b0c10 50%,transparent 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:a4 2.6s cubic-bezier(.65,0,.35,1) infinite}
+.v4 .logo>span:last-child{animation-delay:.25s}
+@keyframes a4{0%{background-position:100% 0}60%,85%{background-position:0 0}100%{background-position:100% 0}}
+.v4 .line{transform-origin:left;animation:a4l 2.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes a4l{0%{transform:scaleX(0)}60%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+
+/* 5 Скорость */
+.v5 .logo>span{animation:a5 1.6s cubic-bezier(.5,0,.2,1) infinite}
+.v5 .logo>span:last-child{animation-delay:.08s}
+@keyframes a5{0%{transform:translateX(0) skewX(0)}20%{transform:translateX(10px) skewX(-12deg)}40%,100%{transform:none}}
+.v5 .sp{position:absolute;height:3px;background:#0b0c10;border-radius:2px;opacity:0;animation:a5s 1.6s linear infinite}
+.v5 .sp:nth-child(1){top:30px;right:20px;width:60px}.v5 .sp:nth-child(2){top:62px;right:50px;width:40px;animation-delay:.15s}.v5 .sp:nth-child(3){top:95px;right:10px;width:80px;animation-delay:.3s}
+@keyframes a5s{0%{opacity:0;transform:translateX(40px)}15%{opacity:.8}45%{opacity:0;transform:translateX(-200px)}100%{opacity:0}}
+.v5 .line{animation:a5l 1.6s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes a5l{0%{transform:translateX(0)}20%{transform:translateX(14px)}40%,100%{transform:none}}
+
+/* статус */
+.rot{position:relative;height:16px}.rot span{position:absolute;left:0;opacity:0;animation:rt 6s infinite}
+.rot span:nth-child(2){animation-delay:2s}.rot span:nth-child(3){animation-delay:4s}
+@keyframes rt{0%{opacity:0;transform:translateY(8px)}8%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-8px)}}
+</style></head><body>
+<h1>Варианты заставки</h1><p class="s">Выбери номер, поставлю его в приложение. Можно и смешать.</p>
+
+<div class="v v1"><h2><b>1</b>Стрелка тянется</h2><div class="hero"><div class="logo"><span>Про</span><span>Движение</span></div><div class="arr"><div class="line"></div></div><div class="st rot"><span>Загружаю рейсы…</span><span>Прокладываю маршруты…</span><span>Считаю прибыль…</span></div></div><small>Сейчас стоит на тесте. Спокойный, понятный.</small></div>
+
+<div class="v v2"><h2><b>2</b>Буквы въезжают</h2><div class="hero"><div class="logo" id="l2"><span>Про</span><span>Движение</span></div><div class="arr"><div class="line"></div></div><div class="st rot"><span>Загружаю рейсы…</span><span>Прокладываю маршруты…</span><span>Считаю прибыль…</span></div></div><small>Буквы по одной въезжают с наклоном, потом выстреливает стрелка, и всё уезжает вправо.</small></div>
+
+<div class="v v3"><h2><b>3</b>Дорога бежит</h2><div class="hero"><div class="logo"><span>Про</span><span>Движение</span></div><div class="arr"><div class="line"></div></div><div class="st rot"><span>Загружаю рейсы…</span><span>Прокладываю маршруты…</span><span>Считаю прибыль…</span></div></div><small>Стрелка превращается в разметку дороги, которая несётся вперёд, логотип чуть покачивается, как в кабине.</small></div>
+
+<div class="v v4"><h2><b>4</b>Заливка-прогресс</h2><div class="hero"><div class="logo"><span>Про</span><span>Движение</span></div><div class="arr"><div class="line"></div></div><div class="st rot"><span>Загружаю рейсы…</span><span>Прокладываю маршруты…</span><span>Считаю прибыль…</span></div></div><small>Буквы контурные и заливаются чёрным слева направо, как полоска загрузки, вместе со стрелкой.</small></div>
+
+<div class="v v5"><h2><b>5</b>Рывок вперёд</h2><div class="hero"><span class="sp"></span><span class="sp"></span><span class="sp"></span><div class="logo"><span>Про</span><span>Движение</span></div><div class="arr"><div class="line"></div></div><div class="st rot"><span>Загружаю рейсы…</span><span>Прокладываю маршруты…</span><span>Считаю прибыль…</span></div></div><small>Логотип делает рывок с наклоном, мимо пролетают линии скорости. Самый динамичный.</small></div>
+
+<script>
+document.querySelectorAll('.v2 .logo>span').forEach((sp,row)=>{const t=sp.textContent;sp.innerHTML=[...t].map((c,i)=>'<span class="ch" style="animation-delay:'+((row*3+i)*0.05).toFixed(2)+'s">'+c+'</span>').join('');});
+</script>
+</body></html>
