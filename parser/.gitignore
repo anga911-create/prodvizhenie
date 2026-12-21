@@ -1,0 +1,7 @@
+.env
+config.json
+*.session
+*.session-journal
+dubli.sqlite
+gruzy.csv
+__pycache__/
