@@ -2,6 +2,6 @@
 config.json
 *.session
 *.session-journal
-dubli.sqlite
+baza.sqlite
 gruzy.csv
 __pycache__/

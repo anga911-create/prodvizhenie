@@ -1,9 +1,4 @@
-"""Проверка заявки по вашим запросам из config.json и отсев дублей."""
-
-import hashlib
-import re
-import sqlite3
-import time
+"""Проверка заявки по запросу: из config.json или из сообщения боту."""
 
 from .places import country_of
 
@@ -19,7 +14,10 @@ def _place_ok(place, allowed):
 
 def podhodit(z, zapros):
     """Вернуть причину отказа или None, если заявка подходит под запрос."""
-    if z.eto_mashina and not zapros.get("vklyuchat_mashiny", False):
+    if zapros.get("tip") == "mashina":
+        if not z.eto_mashina:
+            return "это груз, а не машина"
+    elif z.eto_mashina and not zapros.get("vklyuchat_mashiny", False):
         return "это предложение машины"
     if not _place_ok(z.otkuda, zapros.get("otkuda", [])):
         return "не то откуда"
@@ -47,30 +45,3 @@ def podhodit(z, zapros):
 
 def kakie_zaprosy(z, zaprosy):
     return [q.get("nazvanie", "Запрос") for q in zaprosy if podhodit(z, q) is None]
-
-
-class Dubli:
-    """Помнит уже отправленные заявки несколько дней, чтобы не слать одно и то же из разных чатов."""
-
-    def __init__(self, path, dney=3):
-        self.db = sqlite3.connect(path)
-        self.db.execute("create table if not exists seen (key text primary key, ts real)")
-        self.ttl = dney * 86400
-
-    @staticmethod
-    def klyuchi(z):
-        norm = re.sub(r"[^0-9a-zа-яё]+", "", z.text.lower())
-        keys = [hashlib.sha1(norm.encode()).hexdigest()]
-        if z.telefony and z.otkuda and z.kuda:
-            keys.append(f"{z.telefony[0]}|{z.otkuda}|{z.kuda}|{z.ves}")
-        return keys
-
-    def uzhe_bylo(self, z):
-        now = time.time()
-        self.db.execute("delete from seen where ts < ?", (now - self.ttl,))
-        keys = self.klyuchi(z)
-        found = any(self.db.execute("select 1 from seen where key=?", (k,)).fetchone() for k in keys)
-        for k in keys:
-            self.db.execute("insert or replace into seen values (?, ?)", (k, now))
-        self.db.commit()
-        return found

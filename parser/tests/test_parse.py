@@ -1,4 +1,5 @@
-from gruzy.filtry import Dubli, kakie_zaprosy, podhodit
+from gruzy.baza import Baza
+from gruzy.filtry import kakie_zaprosy, podhodit
 from gruzy.parse import razobrat
 
 KZ_RU = {"nazvanie": "КЗ-РФ", "otkuda": ["Казахстан"], "kuda": ["Россия"], "kuzov": ["тент"],
@@ -67,9 +68,20 @@ def test_no_false_city_in_words():
 
 
 def test_dubli():
-    d = Dubli(":memory:")
+    d = Baza(":memory:")
     z1 = razobrat("Алматы - Москва тент 20т +77011234567")
     z2 = razobrat("АЛМАТЫ — МОСКВА, тент 20т. +7 701 123-45-67")
-    assert not d.uzhe_bylo(z1)
-    assert d.uzhe_bylo(z2)
+    assert d.dobavit(z1)
+    assert not d.dobavit(z2)
+    assert len(d.svezhie()) == 1
     assert kakie_zaprosy(z1, [KZ_RU]) == ["КЗ-РФ"]
+
+
+def test_truck_route_by_order():
+    z = razobrat("Свободная машина тент 20т в Алматы, ищу груз на Москву")
+    assert (z.otkuda, z.kuda) == ("Алматы", "Москва")
+
+
+def test_only_destination():
+    z = razobrat("в Москву")
+    assert (z.otkuda, z.kuda) == (None, "Москва")

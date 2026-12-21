@@ -119,18 +119,20 @@ def _merge_country_city(places):
     return out
 
 
-def _route(text, places):
+def _route(text, places, metki=True):
     """Откуда и куда. Сначала по меткам, иначе первое место и следующее за ним другое."""
     places = _merge_country_city(places)
     otkuda = kuda = None
-    for start, _, name, _ in places:
+    for start, _, name, _ in places if metki else []:
         if otkuda is None and _label_before(text, start, FROM_LABEL):
             otkuda = name
         elif kuda is None and _label_before(text, start, TO_LABEL) and name != otkuda:
             kuda = name
     names = [p[2] for p in places]
-    if otkuda is None and names:
-        otkuda = names[0]
+    if otkuda is None:
+        otkuda = next((n for n in names if n != kuda), None)
+        if kuda is not None and otkuda is not None and names.index(otkuda) > names.index(kuda):
+            otkuda = None  # «в Москву из …» без явного «откуда» не угадываем
     if kuda is None:
         for n in names:
             if n != otkuda and not _same_area(n, otkuda):
@@ -171,7 +173,9 @@ def razobrat(text):
     places = _find_places(text)
     z = Zayavka(text=text)
     z.mesta = [p[2] for p in places]
-    z.otkuda, z.kuda = _route(text, places)
+    z.eto_mashina = bool(TRUCK_OFFER.search(text))
+    # у машин «в Алматы» значит «стоит в Алматы», поэтому метки не смотрим, только порядок
+    z.otkuda, z.kuda = _route(text, places, metki=not z.eto_mashina)
     z.kuzov = [name for name, rx in _BODY if rx.search(text)]
     w = [_num(m.group(1)) for m in WEIGHT.finditer(text)]
     w = [x for x in w if 0 < x <= 120]
@@ -182,5 +186,4 @@ def razobrat(text):
     if m:
         z.cena = f"{m.group(1).strip()} {m.group(2)}"
     z.telefony = _phones(text)
-    z.eto_mashina = bool(TRUCK_OFFER.search(text))
     return z
